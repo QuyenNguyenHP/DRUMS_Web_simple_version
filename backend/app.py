@@ -13,6 +13,7 @@ from tracking_api import tracking_api
 
 
 app = Flask(__name__)
+app.json.sort_keys = False
 app.config["SECRET_KEY"] = load_session_secret()
 CORS(app, allow_headers=["Content-Type", "Authorization"])
 

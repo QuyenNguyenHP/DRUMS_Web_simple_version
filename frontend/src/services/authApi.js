@@ -85,6 +85,13 @@ export const saveBackendConfig = (token, payload) =>
     body: JSON.stringify(payload),
   });
 
+export const fetchMappingChannels = (token, { vessel, serialNo } = {}) => {
+  const params = new URLSearchParams();
+  if (vessel) params.set("vessel", vessel);
+  if (serialNo) params.set("serialNo", serialNo);
+  return authorizedFetch(`/api/admin/mapping-channels?${params}`, token, { cache: "no-store" });
+};
+
 export const fetchUsers = async (token) => {
   return authorizedFetch("/api/users", token);
 };

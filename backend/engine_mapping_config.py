@@ -42,6 +42,23 @@ def resolve_vessel_mappings(config):
     return vessels
 
 
+def resolve_engine_digital_config(config, vessel):
+    """Return the digital signal catalog and the vessel's alias mapping."""
+    catalog = config.get("engine_digital_signals", [])
+    shared = config.get("engine_digital_mappings", {})
+    mapping = vessel.get("engine_digital_mapping", {})
+
+    if isinstance(mapping, str):
+        if mapping not in shared:
+            raise ValueError("Unknown engine digital mapping reference.")
+        mapping = shared[mapping]
+
+    if not isinstance(catalog, list) or not isinstance(mapping, dict):
+        raise ValueError("Invalid engine digital signal configuration.")
+
+    return deepcopy(catalog), deepcopy(mapping)
+
+
 def get_engine_svg_mapping(vessel, engine):
     """An explicit engine mapping replaces the vessel default, including {}."""
     return engine.get("engine_svg_mapping", vessel.get("engine_svg_mapping", {}))

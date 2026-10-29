@@ -26,6 +26,81 @@ const SVG_SOURCE = "/Engine_indicator.svg";
 // { elementId: "temperature-value", dataKey: "temperature", unit: " °C", digits: 1 }
 const getValues = (payload) => payload?.values ?? payload?.data ?? {};
 
+const isDigitalActive = (value) => {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number") return value !== 0;
+  const normalized = String(value ?? "").trim().toLowerCase();
+  const numericValue = Number(normalized);
+  if (normalized !== "" && Number.isFinite(numericValue)) return numericValue !== 0;
+  return ["true", "on", "active", "run", "running"].includes(normalized);
+};
+
+const DigitalSignalPanel = ({ signals = [], selectedTimestampMs, loading, onReturnLive }) => {
+  const midpoint = Math.ceil(signals.length / 2);
+  const columns = [signals.slice(0, midpoint), signals.slice(midpoint)];
+  const groupColumn = (columnSignals) => columnSignals.reduce((result, signal) => {
+    const group = signal.group || "Other";
+    (result[group] ||= []).push(signal);
+    return result;
+  }, {});
+  const activeAlarms = signals.filter(
+    (signal) => signal.kind === "alarm" && signal.mapped && isDigitalActive(signal.value)
+  ).length;
+  const mappedCount = signals.filter((signal) => signal.mapped).length;
+
+  if (signals.length === 0) return null;
+
+  return (
+    <section className="mt-4 rounded-lg border border-slate-700 bg-slate-800/90 p-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 className="text-base font-semibold text-slate-100">Engine digital status</h2>
+          <p className="mt-1 text-xs text-slate-400">42 configured values · {mappedCount} receiving data</p>
+        </div>
+        <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${activeAlarms ? "border-red-500/60 bg-red-950/60 text-red-200" : "border-emerald-500/40 bg-emerald-950/40 text-emerald-200"}`}>
+          {activeAlarms ? `${activeAlarms} active alarm${activeAlarms === 1 ? "" : "s"}` : "No active alarms"}
+        </span>
+      </div>
+      {Number.isFinite(selectedTimestampMs) ? (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-cyan-700/60 bg-cyan-950/30 px-3 py-2 text-xs text-cyan-100">
+          <span>{loading ? "Loading digital snapshot..." : `Historical snapshot: ${new Date(selectedTimestampMs).toISOString().replace("T", " ").replace(".000Z", " UTC")}`}</span>
+          <button type="button" onClick={onReturnLive} className="rounded border border-cyan-600 px-2 py-1 font-semibold hover:bg-cyan-900/60">Return to live</button>
+        </div>
+      ) : null}
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        {columns.map((columnSignals, columnIndex) => (
+          <div key={columnIndex} className="grid gap-4">
+            {Object.entries(groupColumn(columnSignals)).map(([group, groupSignals]) => (
+              <div key={group} className="overflow-hidden rounded-md border border-slate-700/80 bg-slate-950/30">
+                <div className="border-b border-slate-700/80 bg-slate-900/70 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-cyan-200">{group}</div>
+                <div className="divide-y divide-slate-800">
+                  {groupSignals.map((signal) => {
+                const active = signal.mapped && isDigitalActive(signal.value);
+                const alarm = signal.kind === "alarm";
+                const stateLabel = !signal.mapped ? "No data" : active ? (alarm ? "Alarm" : "Active") : (alarm ? "Normal" : "Inactive");
+                const stateClass = !signal.mapped
+                  ? "border-slate-600 bg-slate-800 text-slate-400"
+                  : active
+                    ? alarm ? "border-red-500 bg-red-950/70 text-red-200" : "border-emerald-500 bg-emerald-950/70 text-emerald-200"
+                    : alarm ? "border-emerald-700/60 bg-emerald-950/30 text-emerald-300" : "border-slate-600 bg-slate-800 text-slate-300";
+                return (
+                  <div key={signal.id} className="grid grid-cols-[54px_minmax(0,1fr)_68px] items-center gap-2 px-3 py-2 text-xs">
+                    <span className="font-mono text-slate-500">{signal.address}</span>
+                    <span className="leading-5 text-slate-200">{signal.label}</span>
+                    <span className={`rounded border px-2 py-1 text-center text-[10px] font-semibold uppercase ${stateClass}`}>{stateLabel}</span>
+                  </div>
+                );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
 const renderSvgValues = (markup, payload, selectedElementId) => {
   if (!markup) {
     return "";
@@ -91,15 +166,50 @@ const EnginePage = ({ user, onLogout }) => {
   const [selectedEngine, setSelectedEngine] = useState("");
   const [vesselError, setVesselError] = useState("");
   const [selectedElementId, setSelectedElementId] = useState("");
+  const [selectedHistoryTimestampMs, setSelectedHistoryTimestampMs] = useState(null);
+  const [historicalPayload, setHistoricalPayload] = useState(null);
+  const [isHistoricalLoading, setIsHistoricalLoading] = useState(false);
   const currentPayload = payload?.meta?.vessel?.key === selectedVessel &&
     payload?.meta?.engine?.key === selectedEngine ? payload : null;
   const selectedChannel = currentPayload?.channels?.[selectedElementId];
   const selectDiagramChannel = (event) => {
     const elementId = event.target.closest("[data-channel-id]")?.getAttribute("data-channel-id");
-    if (currentPayload?.channels?.[elementId]) setSelectedElementId(elementId);
+    if (currentPayload?.channels?.[elementId]) {
+      setSelectedElementId(elementId);
+      setSelectedHistoryTimestampMs(null);
+      setHistoricalPayload(null);
+    }
   };
 
-  useEffect(() => { setSelectedElementId(""); }, [selectedVessel, selectedEngine]);
+  useEffect(() => {
+    setSelectedElementId("");
+    setSelectedHistoryTimestampMs(null);
+    setHistoricalPayload(null);
+  }, [selectedVessel, selectedEngine]);
+
+  useEffect(() => {
+    if (!Number.isFinite(selectedHistoryTimestampMs) || !selectedVessel || !selectedEngine) {
+      setHistoricalPayload(null);
+      setIsHistoricalLoading(false);
+      return undefined;
+    }
+    const controller = new AbortController();
+    setHistoricalPayload(null);
+    setIsHistoricalLoading(true);
+    fetchEngineMonitorData({
+      vessel: selectedVessel,
+      engine: selectedEngine,
+      timestampMs: selectedHistoryTimestampMs,
+      signal: controller.signal,
+    }).then((response) => {
+      if (!controller.signal.aborted) setHistoricalPayload(response);
+    }).catch((error) => {
+      if (!controller.signal.aborted) console.error("Unable to load historical digital snapshot:", error);
+    }).finally(() => {
+      if (!controller.signal.aborted) setIsHistoricalLoading(false);
+    });
+    return () => controller.abort();
+  }, [selectedHistoryTimestampMs, selectedVessel, selectedEngine]);
 
   const selectedVesselOption =
     vesselOptions.find((option) => option.value === selectedVessel) ?? vesselOptions[0] ?? null;
@@ -361,12 +471,26 @@ const EnginePage = ({ user, onLogout }) => {
               </div>
             )}
           </div>
-          <EngineTrendChart
-            key={`${selectedVessel}:${selectedEngine}:${Boolean(currentPayload)}`}
-            vessel={selectedVessel}
-            serialNo={selectedEngineOption?.serialNo}
-            channel={selectedChannel}
-            latestTimestampMs={currentPayload?.meta?.latestTimestampMs}
+          {selectedChannel ? (
+            <EngineTrendChart
+              key={`${selectedVessel}:${selectedEngine}:${selectedElementId}`}
+              vessel={selectedVessel}
+              serialNo={selectedEngineOption?.serialNo}
+              channel={selectedChannel}
+              latestTimestampMs={currentPayload?.meta?.latestTimestampMs}
+              onPointSelect={setSelectedHistoryTimestampMs}
+              onClose={() => {
+                setSelectedElementId("");
+                setSelectedHistoryTimestampMs(null);
+                setHistoricalPayload(null);
+              }}
+            />
+          ) : null}
+          <DigitalSignalPanel
+            signals={(historicalPayload ?? currentPayload)?.digitalSignals}
+            selectedTimestampMs={historicalPayload?.meta?.latestTimestampMs ?? selectedHistoryTimestampMs}
+            loading={isHistoricalLoading}
+            onReturnLive={() => setSelectedHistoryTimestampMs(null)}
           />
         </section>
       </main>

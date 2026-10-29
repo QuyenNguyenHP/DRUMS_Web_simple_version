@@ -247,7 +247,8 @@ const buildChartOption = ({
           x: "timestampMs",
           y: seriesItem.dataKey,
         },
-        showSymbol: false,
+        showSymbol: seriesItem.showSymbol ?? false,
+        symbolSize: seriesItem.symbolSize ?? 7,
         smooth: seriesItem.smooth,
         lineStyle: {
           width: seriesItem.lineWidth,
@@ -297,12 +298,14 @@ const TimeSeriesLineChart = ({
   emptyMessage = "No data returned for the selected window.",
   yAxisName = "",
   yAxes = defaultYAxes,
+  onPointClick,
 }) => {
   const chartRef = useRef(null);
   const chartInstanceRef = useRef(null);
   const resizeObserverRef = useRef(null);
   const hasLoggedChartErrorRef = useRef(false);
   const zoomContextRef = useRef(null);
+  const onPointClickRef = useRef(onPointClick);
   const [isAverageVisible, setIsAverageVisible] = useState(true);
 
   const handleDownload = () => {
@@ -323,6 +326,10 @@ const TimeSeriesLineChart = ({
   );
 
   useEffect(() => {
+    onPointClickRef.current = onPointClick;
+  }, [onPointClick]);
+
+  useEffect(() => {
     if (!chartRef.current) {
       return undefined;
     }
@@ -336,8 +343,15 @@ const TimeSeriesLineChart = ({
         end: 100,
       });
     };
+    const handlePointClick = (params) => {
+      const timestampMs = Number(params?.data?.timestampMs);
+      if (params?.seriesType === "line" && Number.isFinite(timestampMs)) {
+        onPointClickRef.current?.(timestampMs, params);
+      }
+    };
 
     chartInstance.getZr().on("dblclick", handleDoubleClick);
+    chartInstance.on("click", handlePointClick);
     resizeObserverRef.current = new ResizeObserver(() => {
       chartInstance.resize();
     });
@@ -345,6 +359,7 @@ const TimeSeriesLineChart = ({
 
     return () => {
       chartInstance.getZr().off("dblclick", handleDoubleClick);
+      chartInstance.off("click", handlePointClick);
       resizeObserverRef.current?.disconnect();
       chartInstance.dispose();
       resizeObserverRef.current = null;
@@ -536,6 +551,8 @@ TimeSeriesLineChart.propTypes = {
       name: PropTypes.string.isRequired,
       precision: PropTypes.number,
       smooth: PropTypes.number,
+      showSymbol: PropTypes.bool,
+      symbolSize: PropTypes.number,
       unit: PropTypes.string,
       yAxisIndex: PropTypes.number,
     })
@@ -550,6 +567,7 @@ TimeSeriesLineChart.propTypes = {
     })
   ),
   yAxisName: PropTypes.string,
+  onPointClick: PropTypes.func,
 };
 
 export default TimeSeriesLineChart;

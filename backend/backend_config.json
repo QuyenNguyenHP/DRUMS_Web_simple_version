@@ -8,7 +8,6 @@
     "read_timeout_seconds": 90,
     "write_timeout_seconds": 90
   },
-
   "history_trend": {
     "database_path": "database/template.db",
     "table_name": "trend_history",
@@ -18,9 +17,11 @@
     "value_column": "value",
     "unit_column": "unit",
     "default_window_minutes": 240,
-    "default_series": ["line_speed", "motor_current"]
+    "default_series": [
+      "line_speed",
+      "motor_current"
+    ]
   },
-
   "overview_trend": {
     "default_window_hours": 24,
     "max_points_per_series": 350,
@@ -31,73 +32,708 @@
     "unit_column": "Unit",
     "channel_filter_unit_exclude": "On/Off"
   },
-
-  "engine_svg_mappings": {
+  "engine_digital_signals": [
+    {
+      "id": "lo_filter_dp_high",
+      "address": "10001",
+      "label": "Lub oil filter diff. press - High",
+      "group": "Lubrication & fuel",
+      "kind": "alarm"
+    },
+    {
+      "id": "tc_lo_pressure_low",
+      "address": "10009",
+      "label": "Lub. oil for turbocharger pressure - Low",
+      "group": "Lubrication & fuel",
+      "kind": "alarm"
+    },
+    {
+      "id": "fo_leak_tank_level_high",
+      "address": "10012",
+      "label": "Fuel oil leak tank level - High",
+      "group": "Lubrication & fuel",
+      "kind": "alarm"
+    },
+    {
+      "id": "engine_run",
+      "address": "10017",
+      "label": "Engine run",
+      "group": "Operating status",
+      "kind": "status"
+    },
+    {
+      "id": "ready_to_start",
+      "address": "10018",
+      "label": "Ready to start",
+      "group": "Operating status",
+      "kind": "status"
+    },
+    {
+      "id": "over_speed_stop",
+      "address": "10019",
+      "label": "Over speed (stop)",
+      "group": "Shutdown & safety",
+      "kind": "alarm"
+    },
+    {
+      "id": "ht_cw_outlet_temp_stop_high",
+      "address": "10020",
+      "label": "High temp. cooling water outlet temp. (stop) - High",
+      "group": "Shutdown & safety",
+      "kind": "alarm"
+    },
+    {
+      "id": "lo_inlet_pressure_stop_low",
+      "address": "10021",
+      "label": "Lub oil inlet pressure (stop) - Low",
+      "group": "Shutdown & safety",
+      "kind": "alarm"
+    },
+    {
+      "id": "emergency_stop_remote_local",
+      "address": "10023",
+      "label": "Emergency stop (Remote / Local)",
+      "group": "Shutdown & safety",
+      "kind": "alarm"
+    },
+    {
+      "id": "start_failure",
+      "address": "10024",
+      "label": "Start failure",
+      "group": "Starting & priming",
+      "kind": "alarm"
+    },
+    {
+      "id": "priming_pump_thermal_failure",
+      "address": "10025",
+      "label": "Priming pump thermal failure",
+      "group": "Starting & priming",
+      "kind": "alarm"
+    },
+    {
+      "id": "priming_lo_pressure_low",
+      "address": "10026",
+      "label": "Priming lub. oil pressure (Low)",
+      "group": "Starting & priming",
+      "kind": "alarm"
+    },
+    {
+      "id": "priming_pump_run",
+      "address": "10027",
+      "label": "Priming pump run",
+      "group": "Starting & priming",
+      "kind": "status"
+    },
+    {
+      "id": "system_failure",
+      "address": "10033",
+      "label": "System failure",
+      "group": "Control & communication",
+      "kind": "alarm"
+    },
+    {
+      "id": "control_module_failure",
+      "address": "10034",
+      "label": "Control module failure",
+      "group": "Control & communication",
+      "kind": "alarm"
+    },
+    {
+      "id": "safety_module_failure",
+      "address": "10035",
+      "label": "Safety module failure",
+      "group": "Control & communication",
+      "kind": "alarm"
+    },
+    {
+      "id": "ecd_link_failure",
+      "address": "10036",
+      "label": "Link to engine condition display failure",
+      "group": "Control & communication",
+      "kind": "alarm"
+    },
+    {
+      "id": "remote_io1_link_failure",
+      "address": "10037",
+      "label": "Link to remote I/O-1 failure",
+      "group": "Control & communication",
+      "kind": "alarm"
+    },
+    {
+      "id": "remote_io2_link_failure",
+      "address": "10038",
+      "label": "Link to Remote I/O-2 failure",
+      "group": "Control & communication",
+      "kind": "alarm"
+    },
+    {
+      "id": "external_emergency_stop",
+      "address": "10059",
+      "label": "Emergency stop switch of external",
+      "group": "Shutdown & safety",
+      "kind": "alarm"
+    },
+    {
+      "id": "ecd_emergency_stop",
+      "address": "10060",
+      "label": "Emergency stop switch on ECD",
+      "group": "Shutdown & safety",
+      "kind": "alarm"
+    },
+    {
+      "id": "ht_cw_temp_switch_high",
+      "address": "10061",
+      "label": "High temp. cooling water temp. switch (High temp)",
+      "group": "Shutdown & safety",
+      "kind": "alarm"
+    },
+    {
+      "id": "lo_pressure_switch_low",
+      "address": "10062",
+      "label": "Lub. oil pressure switch (Low press)",
+      "group": "Shutdown & safety",
+      "kind": "alarm"
+    },
+    {
+      "id": "emergency_stop_solenoid",
+      "address": "10064",
+      "label": "Emergency stop solenoid valve",
+      "group": "Shutdown & safety",
+      "kind": "alarm"
+    },
+    {
+      "id": "lo_inlet_temp_sensor_failure",
+      "address": "10067",
+      "label": "Lub. oil engine inlet temp. sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "ht_cw_outlet_temp_sensor_failure",
+      "address": "10068",
+      "label": "High temp. cooling water engine outlet temp. sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "cyl1_exhaust_temp_sensor_failure",
+      "address": "10070",
+      "label": "No.1 cylinder exhaust gas temp. sensor failure",
+      "group": "Cylinder sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "cyl2_exhaust_temp_sensor_failure",
+      "address": "10071",
+      "label": "No.2 cylinder exhaust gas temp. sensor failure",
+      "group": "Cylinder sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "cyl3_exhaust_temp_sensor_failure",
+      "address": "10072",
+      "label": "No.3 cylinder exhaust gas temp. sensor failure",
+      "group": "Cylinder sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "cyl4_exhaust_temp_sensor_failure",
+      "address": "10073",
+      "label": "No.4 cylinder exhaust gas temp. sensor failure",
+      "group": "Cylinder sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "cyl5_exhaust_temp_sensor_failure",
+      "address": "10074",
+      "label": "No.5 cylinder exhaust gas temp. sensor failure",
+      "group": "Cylinder sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "cyl6_exhaust_temp_sensor_failure",
+      "address": "10075",
+      "label": "No.6 cylinder exhaust gas temp. sensor failure",
+      "group": "Cylinder sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "tc_inlet1_temp_sensor_failure",
+      "address": "10078",
+      "label": "Exhaust gas T/C inlet 1 temp. sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "tc_inlet2_temp_sensor_failure",
+      "address": "10079",
+      "label": "Exhaust gas T/C inlet 2 temp. sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "tc_outlet_temp_sensor_failure",
+      "address": "10080",
+      "label": "Exhaust gas T/C outlet temp. sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "ht_cw_inlet_pressure_sensor_failure",
+      "address": "10081",
+      "label": "High temp. cooling water pressure inlet sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "lt_cw_inlet_pressure_sensor_failure",
+      "address": "10083",
+      "label": "Low temp. cooling water pressure inlet sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "starting_air_pressure_sensor_failure",
+      "address": "10084",
+      "label": "Starting air pressure sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "fo_inlet_pressure_sensor_failure",
+      "address": "10085",
+      "label": "Fuel oil engine inlet pressure sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "lo_inlet_pressure_sensor_failure",
+      "address": "10089",
+      "label": "Lub oil engine inlet pressure sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "speed_pickup_sensor_failure",
+      "address": "10090",
+      "label": "All speed pickup sensor failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    },
+    {
+      "id": "load_input_failure",
+      "address": "10091",
+      "label": "Load input failure",
+      "group": "Sensor failure",
+      "kind": "alarm"
+    }
+  ],
+  "engine_digital_mappings": {
     "truong_minh": {
-      "no1_temp_c": ["No.1 cylinder exhaust gas temp."],
-      "no2_temp_c": ["No.2 cylinder exhaust gas temp."],
-      "no3_temp_c": ["No.3 cylinder exhaust gas temp."],
-      "no4_temp_c": ["No.4 cylinder exhaust gas temp."],
-      "no5_temp_c": ["No.5 cylinder exhaust gas temp."],
-      "no6_temp_c": ["No.6 cylinder exhaust gas temp."],
-      "starting_air_mpa": ["Starting air pressure"],
-      "ex_gas_tc_out_c": ["Exhaust gas temp. T/C outlet"],
-      "ex_gas_tc_in1_c": ["Exhaust gas temp. T/C inlet 1"],
-      "ex_gas_tc_in2_c": ["Exhaust gas temp. T/C inlet 2"],
-      "lo_inlet_mpa": ["Lub. oil pressure"],
-      "fo_inlet_mpa": ["Fuel oil pressure engine inlet"],
-      "lt_cw_inlet_mpa": ["Low temp. cooling water presure engine inlet"],
-      "ht_cw_inlet_mpa": ["High temp. cooling water pressure engine inlet"],
-      "ht_cw_outlet_c": ["High temp. cooling water temp. engine outlet"],
-      "lo_inlet_c": ["Lub. oil temp. engine inlet"],
-      "engine_load_ekw": ["Load"],
-      "engine_speed_rpm": ["Engine speed"],
-      "running_hour_h": ["Running hour"]
+      "lo_filter_dp_high": [
+        "Lub oil filter diff. press - High"
+      ],
+      "tc_lo_pressure_low": [
+        "Lub. oil for turbocharger pressure - Low"
+      ],
+      "fo_leak_tank_level_high": [
+        "Fuel oil leak tank level - High"
+      ],
+      "engine_run": [
+        "Engine run"
+      ],
+      "ready_to_start": [
+        "Ready to start"
+      ],
+      "over_speed_stop": [
+        "Over speed (stop)"
+      ],
+      "ht_cw_outlet_temp_stop_high": [
+        "High temp. cooling water outlet temp. (stop) - High"
+      ],
+      "lo_inlet_pressure_stop_low": [
+        "Lub oil inlet pressure (stop) - Low"
+      ],
+      "emergency_stop_remote_local": [
+        "Emergency stop (Remote / Local)"
+      ],
+      "start_failure": [
+        "Start failure"
+      ],
+      "priming_pump_thermal_failure": [
+        "Priming pump thermal failure"
+      ],
+      "priming_lo_pressure_low": [
+        "Priming lub. oil pressure (Low)"
+      ],
+      "priming_pump_run": [
+        "Priming pump run"
+      ],
+      "system_failure": [
+        "System failure"
+      ],
+      "control_module_failure": [
+        "Control module failure"
+      ],
+      "safety_module_failure": [
+        "Safety module failure"
+      ],
+      "ecd_link_failure": [
+        "Link to engine condition display failure"
+      ],
+      "remote_io1_link_failure": [
+        "Link to remote I/O-1 failure"
+      ],
+      "remote_io2_link_failure": [
+        "Link to Remote I/O-2 failure"
+      ],
+      "external_emergency_stop": [
+        "Emergency stop switch of external"
+      ],
+      "ecd_emergency_stop": [
+        "Emergency stop switch on ECD"
+      ],
+      "ht_cw_temp_switch_high": [
+        "High temp. cooling water temp. switch (High temp)"
+      ],
+      "lo_pressure_switch_low": [
+        "Lub. oil pressure switch (Low press)"
+      ],
+      "emergency_stop_solenoid": [
+        "Emergency stop solenoid valve"
+      ],
+      "lo_inlet_temp_sensor_failure": [
+        "Lub. oil engine inlet temp. sensor failure"
+      ],
+      "ht_cw_outlet_temp_sensor_failure": [
+        "High temp. cooling water engine outlet temp. sensor failure"
+      ],
+      "cyl1_exhaust_temp_sensor_failure": [
+        "No.1 cylinder exhaust gas temp. sensor failure"
+      ],
+      "cyl2_exhaust_temp_sensor_failure": [
+        "No.2 cylinder exhaust gas temp. sensor failure"
+      ],
+      "cyl3_exhaust_temp_sensor_failure": [
+        "No.3 cylinder exhaust gas temp. sensor failure"
+      ],
+      "cyl4_exhaust_temp_sensor_failure": [
+        "No.4 cylinder exhaust gas temp. sensor failure"
+      ],
+      "cyl5_exhaust_temp_sensor_failure": [
+        "No.5 cylinder exhaust gas temp. sensor failure"
+      ],
+      "cyl6_exhaust_temp_sensor_failure": [
+        "No.6 cylinder exhaust gas temp. sensor failure"
+      ],
+      "tc_inlet1_temp_sensor_failure": [
+        "Exhaust gas T/C inlet 1 temp. sensor failure"
+      ],
+      "tc_inlet2_temp_sensor_failure": [
+        "Exhaust gas T/C inlet 2 temp. sensor failure"
+      ],
+      "tc_outlet_temp_sensor_failure": [
+        "Exhaust gas T/C outlet temp. sensor failure"
+      ],
+      "ht_cw_inlet_pressure_sensor_failure": [
+        "High temp. cooling water presure inlet sensor failure",
+        "High temp. cooling water pressure inlet sensor failure"
+      ],
+      "lt_cw_inlet_pressure_sensor_failure": [
+        "Low temp. cooling water presure inlet sensor failure",
+        "Low temp. cooling water pressure inlet sensor failure"
+      ],
+      "starting_air_pressure_sensor_failure": [
+        "Starting air pressure sensor failure"
+      ],
+      "fo_inlet_pressure_sensor_failure": [
+        "Fuel oil engine inlet pressure sensor failure"
+      ],
+      "lo_inlet_pressure_sensor_failure": [
+        "Lub oil engine inlet pressure sensor failure"
+      ],
+      "speed_pickup_sensor_failure": [
+        "All speed pickup sensor failure"
+      ],
+      "load_input_failure": [
+        "Load input failure"
+      ]
     },
     "emarat": {
-      "no1_temp_c": ["CYL1 EXH. GAS TEMP."],
-      "no2_temp_c": ["CYL2 EXH. GAS TEMP."],
-      "no3_temp_c": ["CYL3 EXH. GAS TEMP."],
-      "no4_temp_c": ["CYL4 EXH. GAS TEMP."],
-      "no5_temp_c": ["CYL5 EXH. GAS TEMP."],
-      "no6_temp_c": ["CYL6 EXH. GAS TEMP."],
-      "starting_air_mpa": ["START AIR LOW PRESS. ALARM"],
-      "ex_gas_tc_out_c": ["EXH. GAS TEMP. T/C OUTLET"],
-      "ex_gas_tc_in1_c": ["EXH. GAS T/C INLET 1 TEMP"],
-      "ex_gas_tc_in2_c": ["EXH. GAS T/C INLET 2 TEMP H"],
-      "lo_inlet_mpa": ["LUB OIL LOW PRESS ALARM"],
-      "fo_inlet_mpa": ["F.O. PRESS. INLET"],
-      "lt_cw_inlet_mpa": [],
-      "ht_cw_inlet_mpa": ["C.F.W. ENG. INLET LOW PRESS. ALA"],
-      "ht_cw_outlet_c": ["C.F.W. ENG. OUTLET HIGH TEMP ALA"],
-      "lo_inlet_c": ["L.O. ENGINE INLET HIGH TEMP. ALA"],
-      "engine_load_ekw": ["ENGINE LOAD"],
-      "engine_speed_rpm": ["ENGINE SPEED"],
-      "running_hour_h": ["ENGINE RUNNING HOUR"]
-    },
-    "h429_main_engine": {
-      "no1_temp_c": ["NO.1 CYL. EXH. GAS OUTLET TEMP."],
-      "no2_temp_c": ["NO.2 CYL. EXH. GAS OUTLET TEMP."],
-      "no3_temp_c": ["NO.3 CYL. EXH. GAS OUTLET TEMP."],
-      "no4_temp_c": ["NO.4 CYL. EXH. GAS OUTLET TEMP."],
-      "no5_temp_c": ["NO.5 CYL. EXH. GAS OUTLET TEMP."],
-      "no6_temp_c": ["NO.6 CYL. EXH. GAS OUTLET TEMP."],
-      "starting_air_mpa": ["NO.2 START AIR PRESS"],
-      "ex_gas_tc_out_c": ["EXH. GAS T/C OUTLET TEMP"],
-      "ex_gas_tc_in1_c": ["EXH. GAS T/C INLET NO.1 TEMP."],
-      "ex_gas_tc_in2_c": ["EXH. GAS T/C INLET NO.2 TEMP."],
-      "lo_inlet_mpa": ["LUB. OIL PRESS."],
-      "fo_inlet_mpa": ["FUEL OIL PRESS."],
-      "lt_cw_inlet_mpa": [],
-      "ht_cw_inlet_mpa": ["H.T. F.W. PRESS."],
-      "ht_cw_outlet_c": ["H.T. F.W. TEMP."],
-      "lo_inlet_c": ["LUB. OIL TEMP."],
-      "engine_load_ekw": ["LOAD"],
-      "engine_speed_rpm": ["M/E REVOLUTION"],
-      "running_hour_h": []
+      "lo_filter_dp_high": [
+        "LUB.OIL PRESS. SWITCH FAILURE"
+      ],
+      "tc_lo_pressure_low": [
+        "T/C LO. LOW PRESS. ALARM"
+      ],
+      "fo_leak_tank_level_high": [
+        "F.O. LEAKED AND LEVEL HIGH ALARM"
+      ],
+      "engine_run": [
+        "ENGINE RUNNING"
+      ],
+      "ready_to_start": [
+        "READY TO START"
+      ],
+      "over_speed_stop": [
+        "OVER SPEED (STOP)"
+      ],
+      "ht_cw_outlet_temp_stop_high": [
+        "C.F.W. ENG. OUTLET HIGH TEMP. STOP"
+      ],
+      "lo_inlet_pressure_stop_low": [
+        "L.O. INLET LOW PRESS. LOW STOP"
+      ],
+      "control_module_failure": [
+        "CONTROL MODULE FAILURE"
+      ],
+      "safety_module_failure": [
+        "SAFETY MODULE FAILURE"
+      ],
+      "ecd_link_failure": [
+        "LINK TO ENGINE COND DISPLAY FAIL"
+      ],
+      "remote_io1_link_failure": [
+        "LINK TO REMOTE I/O-1 FAILURE"
+      ],
+      "external_emergency_stop": [
+        "EM'CY STOP SWITCH OF EXTERNAL"
+      ],
+      "ecd_emergency_stop": [
+        "EM'CY STOP SWITCH OF ECD"
+      ],
+      "ht_cw_temp_switch_high": [
+        "C.F.W. ENG. OUTLET HIGH TEMP. STOP"
+      ],
+      "lo_pressure_switch_low": [
+        "L.O. INLET LOW PRESS. LOW STOP"
+      ],
+      "emergency_stop_solenoid": [
+        "EM'CY STOP SOLENOID VALVE FAIL"
+      ],
+      "lo_inlet_temp_sensor_failure": [
+        "L.O. ENGINE IN TEMP SENSOR FAIL"
+      ],
+      "ht_cw_outlet_temp_sensor_failure": [
+        "H.T. C.W. OUT. TEMP SENSOR FAIL"
+      ],
+      "cyl1_exhaust_temp_sensor_failure": [
+        "CYL.1 EXH. GAS TEMP. SENSOR FAIL"
+      ],
+      "cyl2_exhaust_temp_sensor_failure": [
+        "CYL.2 EXH. GAS TEMP. SENSOR FAIL"
+      ],
+      "cyl3_exhaust_temp_sensor_failure": [
+        "CYL.3 EXH. GAS TEMP. SENSOR FAIL"
+      ],
+      "cyl4_exhaust_temp_sensor_failure": [
+        "CYL.4 EXH. GAS TEMP. SENSOR FAIL"
+      ],
+      "cyl5_exhaust_temp_sensor_failure": [
+        "CYL.5 EXH. GAS TEMP. SENSOR FAIL"
+      ],
+      "cyl6_exhaust_temp_sensor_failure": [
+        "CYL.6 EXH. GAS TEMP. SENSOR FAIL"
+      ],
+      "tc_inlet1_temp_sensor_failure": [
+        "EXH GAS TC IN 1 TEMP SENSOR FAIL"
+      ],
+      "tc_inlet2_temp_sensor_failure": [
+        "EXH GAS TC IN 2 TEMP SENSOR FAIL"
+      ],
+      "tc_outlet_temp_sensor_failure": [
+        "EXH. GAS TC OUT TEMP SENSOR FAIL"
+      ],
+      "starting_air_pressure_sensor_failure": [
+        "STARTING AIR PRESS. SENSOR FAIL"
+      ],
+      "fo_inlet_pressure_sensor_failure": [
+        "F.O. INLET PRESS SENSOR FAIL"
+      ],
+      "lo_inlet_pressure_sensor_failure": [
+        "L.O. ENGINE IN TEMP SENSOR FAIL"
+      ],
+      "speed_pickup_sensor_failure": [
+        "ALL SPEED PICKUP SENSOR FAILURE"
+      ],
+      "load_input_failure": [
+        "LOAD INPUT FAILURE"
+      ]
     }
   },
-
+  "engine_svg_mappings": {
+    "truong_minh": {
+      "engine_load_ekw": [
+        "Load"
+      ],
+      "engine_speed_rpm": [
+        "Engine speed"
+      ],
+      "ex_gas_tc_in1_c": [
+        "Exhaust gas temp. T/C inlet 1"
+      ],
+      "ex_gas_tc_in2_c": [
+        "Exhaust gas temp. T/C inlet 2"
+      ],
+      "ex_gas_tc_out_c": [
+        "Exhaust gas temp. T/C outlet"
+      ],
+      "fo_inlet_mpa": [
+        "Fuel oil pressure engine inlet"
+      ],
+      "ht_cw_inlet_mpa": [
+        "High temp. cooling water pressure engine inlet"
+      ],
+      "ht_cw_outlet_c": [
+        "High temp. cooling water temp. engine outlet"
+      ],
+      "lo_inlet_c": [
+        "Lub. oil temp. engine inlet"
+      ],
+      "lo_inlet_mpa": [
+        "Lub. oil pressure"
+      ],
+      "lt_cw_inlet_mpa": [
+        "Low temp. cooling water presure engine inlet"
+      ],
+      "no1_temp_c": [
+        "No.1 cylinder exhaust gas temp."
+      ],
+      "no2_temp_c": [
+        "No.2 cylinder exhaust gas temp."
+      ],
+      "no3_temp_c": [
+        "No.3 cylinder exhaust gas temp."
+      ],
+      "no4_temp_c": [
+        "No.4 cylinder exhaust gas temp."
+      ],
+      "no5_temp_c": [
+        "No.5 cylinder exhaust gas temp."
+      ],
+      "no6_temp_c": [
+        "No.6 cylinder exhaust gas temp."
+      ],
+      "running_hour_h": [
+        "Running hour"
+      ],
+      "starting_air_mpa": [
+        "Starting air pressure"
+      ]
+    },
+    "emarat": {
+      "engine_load_ekw": [
+        "ENGINE LOAD"
+      ],
+      "engine_speed_rpm": [
+        "ENGINE SPEED"
+      ],
+      "ex_gas_tc_in1_c": [
+        "EXH. GAS T/C INLET 1 TEMP"
+      ],
+      "ex_gas_tc_in2_c": [
+        "EXH. GAS T/C INLET 2 TEMP H"
+      ],
+      "ex_gas_tc_out_c": [
+        "EXH. GAS TEMP. T/C OUTLET"
+      ],
+      "fo_inlet_mpa": [
+        "F.O. PRESS. INLET"
+      ],
+      "ht_cw_inlet_mpa": [
+        "C.F.W. ENG. INLET LOW PRESS. ALA"
+      ],
+      "ht_cw_outlet_c": [
+        "C.F.W. ENG. OUTLET HIGH TEMP ALA"
+      ],
+      "lo_inlet_c": [
+        "L.O. ENGINE INLET HIGH TEMP. ALA"
+      ],
+      "lo_inlet_mpa": [
+        "LUB OIL LOW PRESS ALARM"
+      ],
+      "lt_cw_inlet_mpa": [],
+      "no1_temp_c": [
+        "CYL1 EXH. GAS TEMP."
+      ],
+      "no2_temp_c": [
+        "CYL2 EXH. GAS TEMP."
+      ],
+      "no3_temp_c": [
+        "CYL3 EXH. GAS TEMP."
+      ],
+      "no4_temp_c": [
+        "CYL4 EXH. GAS TEMP."
+      ],
+      "no5_temp_c": [
+        "CYL5 EXH. GAS TEMP."
+      ],
+      "no6_temp_c": [
+        "CYL6 EXH. GAS TEMP."
+      ],
+      "running_hour_h": [
+        "ENGINE RUNNING HOUR"
+      ],
+      "starting_air_mpa": [
+        "START AIR LOW PRESS. ALARM"
+      ]
+    },
+    "h429_main_engine": {
+      "engine_load_ekw": [
+        "LOAD"
+      ],
+      "engine_speed_rpm": [
+        "M/E REVOLUTION"
+      ],
+      "ex_gas_tc_in1_c": [
+        "EXH. GAS T/C INLET NO.1 TEMP."
+      ],
+      "ex_gas_tc_in2_c": [
+        "EXH. GAS T/C INLET NO.2 TEMP."
+      ],
+      "ex_gas_tc_out_c": [
+        "EXH. GAS T/C OUTLET TEMP"
+      ],
+      "fo_inlet_mpa": [
+        "FUEL OIL PRESS."
+      ],
+      "ht_cw_inlet_mpa": [
+        "H.T. F.W. PRESS."
+      ],
+      "ht_cw_outlet_c": [
+        "H.T. F.W. TEMP."
+      ],
+      "lo_inlet_c": [
+        "LUB. OIL TEMP."
+      ],
+      "lo_inlet_mpa": [
+        "LUB. OIL PRESS."
+      ],
+      "lt_cw_inlet_mpa": [],
+      "no1_temp_c": [
+        "NO.1 CYL. EXH. GAS OUTLET TEMP."
+      ],
+      "no2_temp_c": [
+        "NO.2 CYL. EXH. GAS OUTLET TEMP."
+      ],
+      "no3_temp_c": [
+        "NO.3 CYL. EXH. GAS OUTLET TEMP."
+      ],
+      "no4_temp_c": [
+        "NO.4 CYL. EXH. GAS OUTLET TEMP."
+      ],
+      "no5_temp_c": [
+        "NO.5 CYL. EXH. GAS OUTLET TEMP."
+      ],
+      "no6_temp_c": [
+        "NO.6 CYL. EXH. GAS OUTLET TEMP."
+      ],
+      "running_hour_h": [],
+      "starting_air_mpa": [
+        "NO.2 START AIR PRESS"
+      ]
+    }
+  },
   "vessels": {
     "H429": {
       "label": "H429",
@@ -107,32 +743,92 @@
       "latest_data_table": "jemla_increment",
       "data_table": "silver_shanaya",
       "engine_svg_mapping": {
-        "no1_temp_c": ["No.1CYL. EXHAUST GAS TEMPERATURE"],
-        "no2_temp_c": ["No.2CYL. EXHAUST GAS TEMPERATURE"],
-        "no3_temp_c": ["No.3CYL. EXHAUST GAS TEMPERATURE"],
-        "no4_temp_c": ["No.4CYL. EXHAUST GAS TEMPERATURE"],
-        "no5_temp_c": ["No.5CYL. EXHAUST GAS TEMPERATURE"],
-        "no6_temp_c": ["No.6CYL. EXHAUST GAS TEMPERATURE"],
-        "starting_air_mpa": ["STARTING AIR PRESSURE"],
-        "ex_gas_tc_out_c": ["EXHAUST GAS TEMPERATURE T/C OUTLET"],
-        "ex_gas_tc_in1_c": ["EXHAUST GAS TEMPERATURE T/C INLET 1"],
-        "ex_gas_tc_in2_c": ["EXHAUST GAS TEMPERATURE T/C INLET 2"],
-        "lo_inlet_mpa": ["LUB OIL PRESSURE"],
-        "fo_inlet_mpa": ["FUEL OIL PRESSURE ENGINE INLET"],
-        "lt_cw_inlet_mpa": ["L.T. WATER PRESSURE ENGINE INLET"],
-        "ht_cw_inlet_mpa": ["H.T. WATER PRESSURE ENGINE INLET"],
-        "ht_cw_outlet_c": ["H.T. WATER TEMPERATURE ENGINE OUTLET"],
-        "lo_inlet_c": ["LUB OIL TEMPERATURE ENGINE INLET"],
-        "engine_load_ekw": ["LOAD"],
-        "engine_speed_rpm": ["ENGINE SPEED"],
-        "running_hour_h": ["RUNNING HOUR"]
+        "engine_load_ekw": [
+          "LOAD"
+        ],
+        "engine_speed_rpm": [
+          "ENGINE SPEED"
+        ],
+        "ex_gas_tc_in1_c": [
+          "EXHAUST GAS TEMPERATURE T/C INLET 1"
+        ],
+        "ex_gas_tc_in2_c": [
+          "EXHAUST GAS TEMPERATURE T/C INLET 2"
+        ],
+        "ex_gas_tc_out_c": [
+          "EXHAUST GAS TEMPERATURE T/C OUTLET"
+        ],
+        "fo_inlet_mpa": [
+          "FUEL OIL PRESSURE ENGINE INLET"
+        ],
+        "ht_cw_inlet_mpa": [
+          "H.T. WATER PRESSURE ENGINE INLET"
+        ],
+        "ht_cw_outlet_c": [
+          "H.T. WATER TEMPERATURE ENGINE OUTLET"
+        ],
+        "lo_inlet_c": [
+          "LUB OIL TEMPERATURE ENGINE INLET"
+        ],
+        "lo_inlet_mpa": [
+          "LUB OIL PRESSURE"
+        ],
+        "lt_cw_inlet_mpa": [
+          "L.T. WATER PRESSURE ENGINE INLET"
+        ],
+        "no1_temp_c": [
+          "No.1CYL. EXHAUST GAS TEMPERATURE"
+        ],
+        "no2_temp_c": [
+          "No.2CYL. EXHAUST GAS TEMPERATURE"
+        ],
+        "no3_temp_c": [
+          "No.3CYL. EXHAUST GAS TEMPERATURE"
+        ],
+        "no4_temp_c": [
+          "No.4CYL. EXHAUST GAS TEMPERATURE"
+        ],
+        "no5_temp_c": [
+          "No.5CYL. EXHAUST GAS TEMPERATURE"
+        ],
+        "no6_temp_c": [
+          "No.6CYL. EXHAUST GAS TEMPERATURE"
+        ],
+        "running_hour_h": [
+          "RUNNING HOUR"
+        ],
+        "starting_air_mpa": [
+          "STARTING AIR PRESSURE"
+        ]
       },
       "engines": [
-        {"key": "DG1", "label": "DG1", "serialNo": "DG1 DE618Z5178"},
-        {"key": "DG2", "label": "DG2", "serialNo": "DG2 DE618Z4812"},
-        {"key": "DG3", "label": "DG3", "serialNo": "DG3 DE618Z4863"},
-        {"key": "PORT", "label": "PORT", "serialNo": "PORT DK636E0039", "engine_svg_mapping": "h429_main_engine"},
-        {"key": "STBD", "label": "STBD", "serialNo": "STBD DK636E0038", "engine_svg_mapping": "h429_main_engine"}
+        {
+          "key": "DG1",
+          "label": "DG1",
+          "serialNo": "DG1 DE618Z5178"
+        },
+        {
+          "key": "DG2",
+          "label": "DG2",
+          "serialNo": "DG2 DE618Z4812"
+        },
+        {
+          "key": "DG3",
+          "label": "DG3",
+          "serialNo": "DG3 DE618Z4863"
+        },
+        {
+          "key": "PORT",
+          "label": "PORT",
+          "serialNo": "PORT DK636E0039",
+          "engine_svg_mapping": "h429_main_engine"
+        },
+        {
+          "key": "STBD",
+          "label": "STBD",
+          "serialNo": "STBD DK636E0038",
+          "engine_svg_mapping": "h429_main_engine"
+        }
       ]
     },
     "DB45-01": {
@@ -142,11 +838,24 @@
       "channel_table": "truongminh_channel",
       "latest_data_table": "truongminh_increment",
       "data_table": "silver_truong_minh_dream_05",
+      "engine_digital_mapping": "truong_minh",
       "engine_svg_mapping": "truong_minh",
       "engines": [
-        {"key": "DG1", "label": "DG1", "serialNo": "DG1 DE618Z4641"},
-        {"key": "DG2", "label": "DG2", "serialNo": "DG2 DE618Z4642"},
-        {"key": "DG3", "label": "DG3", "serialNo": "DG3 DE618Z4643"}
+        {
+          "key": "DG1",
+          "label": "DG1",
+          "serialNo": "DG1 DE618Z4641"
+        },
+        {
+          "key": "DG2",
+          "label": "DG2",
+          "serialNo": "DG2 DE618Z4642"
+        },
+        {
+          "key": "DG3",
+          "label": "DG3",
+          "serialNo": "DG3 DE618Z4643"
+        }
       ]
     },
     "DB66-02": {
@@ -156,11 +865,24 @@
       "channel_table": "truongminh_channel",
       "latest_data_table": "truongminh_increment",
       "data_table": "silver_truong_minh_dream_02",
+      "engine_digital_mapping": "truong_minh",
       "engine_svg_mapping": "truong_minh",
       "engines": [
-        {"key": "DG1", "label": "DG1", "serialNo": "DG1 DE618Z4585"},
-        {"key": "DG2", "label": "DG2", "serialNo": "DG2 DE618Z4586"},
-        {"key": "DG3", "label": "DG3", "serialNo": "DG3 DE618Z4587"}
+        {
+          "key": "DG1",
+          "label": "DG1",
+          "serialNo": "DG1 DE618Z4585"
+        },
+        {
+          "key": "DG2",
+          "label": "DG2",
+          "serialNo": "DG2 DE618Z4586"
+        },
+        {
+          "key": "DG3",
+          "label": "DG3",
+          "serialNo": "DG3 DE618Z4587"
+        }
       ]
     },
     "Dubai Sky": {
@@ -170,11 +892,24 @@
       "channel_table": "dubai_channel",
       "latest_data_table": "dubai_increment",
       "data_table": "silver_dubai_sky",
+      "engine_digital_mapping": "emarat",
       "engine_svg_mapping": "emarat",
       "engines": [
-        {"key": "DG1", "label": "DG1", "serialNo": "DG1 DE618Z5340"},
-        {"key": "DG2", "label": "DG2", "serialNo": "DG2 DE618Z5341"},
-        {"key": "DG3", "label": "DG3", "serialNo": "DG3 DE618Z5342"}
+        {
+          "key": "DG1",
+          "label": "DG1",
+          "serialNo": "DG1 DE618Z5340"
+        },
+        {
+          "key": "DG2",
+          "label": "DG2",
+          "serialNo": "DG2 DE618Z5341"
+        },
+        {
+          "key": "DG3",
+          "label": "DG3",
+          "serialNo": "DG3 DE618Z5342"
+        }
       ]
     },
     "Dubai Eco": {
@@ -184,11 +919,24 @@
       "channel_table": "dubai_channel_Q",
       "latest_data_table": "dubai_increment",
       "data_table": "silver_dubai_eco",
+      "engine_digital_mapping": "emarat",
       "engine_svg_mapping": "emarat",
       "engines": [
-        {"key": "DG1", "label": "DG1", "serialNo": "DG1 DE618Z5166"},
-        {"key": "DG2", "label": "DG2", "serialNo": "DG2 DE618Z5167"},
-        {"key": "DG3", "label": "DG3", "serialNo": "DG3 DE618Z5168"}
+        {
+          "key": "DG1",
+          "label": "DG1",
+          "serialNo": "DG1 DE618Z5166"
+        },
+        {
+          "key": "DG2",
+          "label": "DG2",
+          "serialNo": "DG2 DE618Z5167"
+        },
+        {
+          "key": "DG3",
+          "label": "DG3",
+          "serialNo": "DG3 DE618Z5168"
+        }
       ]
     },
     "Dubai World": {
@@ -198,11 +946,24 @@
       "channel_table": "dubai_channel_Q",
       "latest_data_table": "dubai_increment",
       "data_table": "silver_dubai_world",
+      "engine_digital_mapping": "emarat",
       "engine_svg_mapping": "emarat",
       "engines": [
-        {"key": "DG1", "label": "DG1", "serialNo": "DG1 DE618Z5038"},
-        {"key": "DG2", "label": "DG2", "serialNo": "DG2 DE618Z5039"},
-        {"key": "DG3", "label": "DG3", "serialNo": "DG3 DE618Z5040"}
+        {
+          "key": "DG1",
+          "label": "DG1",
+          "serialNo": "DG1 DE618Z5038"
+        },
+        {
+          "key": "DG2",
+          "label": "DG2",
+          "serialNo": "DG2 DE618Z5039"
+        },
+        {
+          "key": "DG3",
+          "label": "DG3",
+          "serialNo": "DG3 DE618Z5040"
+        }
       ]
     },
     "Dubai Earth": {
@@ -212,11 +973,24 @@
       "channel_table": "dubai_channel_Q",
       "latest_data_table": "dubai_increment",
       "data_table": "silver_dubai_earth",
+      "engine_digital_mapping": "emarat",
       "engine_svg_mapping": "emarat",
       "engines": [
-        {"key": "DG1", "label": "DG1", "serialNo": "DG1 DE618Z5246"},
-        {"key": "DG2", "label": "DG2", "serialNo": "DG2 DE618Z5247"},
-        {"key": "DG3", "label": "DG3", "serialNo": "DG3 DE618Z5248"}
+        {
+          "key": "DG1",
+          "label": "DG1",
+          "serialNo": "DG1 DE618Z5246"
+        },
+        {
+          "key": "DG2",
+          "label": "DG2",
+          "serialNo": "DG2 DE618Z5247"
+        },
+        {
+          "key": "DG3",
+          "label": "DG3",
+          "serialNo": "DG3 DE618Z5248"
+        }
       ]
     },
     "Dubai Ocean": {
@@ -226,11 +1000,24 @@
       "channel_table": "dubai_channel_Q",
       "latest_data_table": "dubai_increment",
       "data_table": "silver_dubai_ocean",
+      "engine_digital_mapping": "emarat",
       "engine_svg_mapping": "emarat",
       "engines": [
-        {"key": "DG1", "label": "DG1", "serialNo": "DG1 DE618Z5306"},
-        {"key": "DG2", "label": "DG2", "serialNo": "DG2 DE618Z5307"},
-        {"key": "DG3", "label": "DG3", "serialNo": "DG3 DE618Z5308"}
+        {
+          "key": "DG1",
+          "label": "DG1",
+          "serialNo": "DG1 DE618Z5306"
+        },
+        {
+          "key": "DG2",
+          "label": "DG2",
+          "serialNo": "DG2 DE618Z5307"
+        },
+        {
+          "key": "DG3",
+          "label": "DG3",
+          "serialNo": "DG3 DE618Z5308"
+        }
       ]
     },
     "Dubai Nature": {
@@ -240,11 +1027,24 @@
       "channel_table": "dubai_channel",
       "latest_data_table": "dubai_increment",
       "data_table": "silver_dubai_nature",
+      "engine_digital_mapping": "emarat",
       "engine_svg_mapping": "emarat",
       "engines": [
-        {"key": "DG1", "label": "DG1", "serialNo": "DG1 DE618Z5057"},
-        {"key": "DG2", "label": "DG2", "serialNo": "DG2 DE618Z5058"},
-        {"key": "DG3", "label": "DG3", "serialNo": "DG3 DE618Z5059"}
+        {
+          "key": "DG1",
+          "label": "DG1",
+          "serialNo": "DG1 DE618Z5057"
+        },
+        {
+          "key": "DG2",
+          "label": "DG2",
+          "serialNo": "DG2 DE618Z5058"
+        },
+        {
+          "key": "DG3",
+          "label": "DG3",
+          "serialNo": "DG3 DE618Z5059"
+        }
       ]
     }
   }

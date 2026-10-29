@@ -13,11 +13,52 @@ from flask import Blueprint, current_app, jsonify, request
 
 from auth_api import require_admin
 from auth_store import list_users
-from engine_mapping_config import resolve_vessel_mappings
+from engine_mapping_config import resolve_vessel_mappings, resolve_engine_digital_config
+from database_api_overview import create_mysql_connection, quote_mysql_identifier
 
 config_api = Blueprint("config_api", __name__)
 CONFIG_PATH = Path(__file__).resolve().parent / "backend_config.json"
 CONFIG_LOCK = Lock()
+
+
+@config_api.get("/api/admin/mapping-channels")
+@require_admin
+def mapping_channels():
+    """Return every channel, including ON/OFF channels, for the mapping UI."""
+    if not any(user["username"] == request.authenticated_user["username"] and user["role"] == "admin" for user in list_users()):
+        return jsonify(error="Administrator access is required."), 403
+    try:
+        vessel_key = request.args.get("vessel", default="", type=str).strip()
+        serial_no = request.args.get("serialNo", default="", type=str).strip()
+        config = json.loads(CONFIG_PATH.read_bytes())
+        vessels = config.get("vessels", {})
+        vessel = vessels.get(vessel_key)
+        if not isinstance(vessel, dict):
+            raise ValueError("Unsupported vessel.")
+        valid_serials = {engine.get("serialNo", "") for engine in vessel.get("engines", [])}
+        if serial_no and serial_no not in valid_serials:
+            raise ValueError("Unsupported engine for the selected vessel.")
+
+        channel_table = quote_mysql_identifier(vessel["channel_table"])
+        where_clause = " WHERE `SerialNo` = %s" if serial_no else ""
+        params = (serial_no,) if serial_no else ()
+        with create_mysql_connection(vessel["database"]) as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    f"""SELECT DISTINCT
+                               `ChannelDescription` AS channelDescription,
+                               COALESCE(`Unit`, '') AS unit
+                        FROM {channel_table}{where_clause}
+                        ORDER BY `ChannelDescription`""",
+                    params,
+                )
+                channels = cursor.fetchall()
+        return jsonify(vessel=vessel_key, serialNo=serial_no, channels=channels)
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    except Exception:
+        current_app.logger.exception("Unable to load mapping channels")
+        return jsonify(error="Unable to load channels from the configured database."), 500
 
 
 def schedule_backend_restart():
@@ -78,6 +119,16 @@ def validate_config(config):
                 raise ValueError(f"vessels.{name}: engine keys must be unique.")
             keys.add(engine["key"])
     resolve_vessel_mappings(config)
+    for vessel in config["vessels"].values():
+        catalog, mapping = resolve_engine_digital_config(config, vessel)
+        if any(
+            not isinstance(signal, dict)
+            or not all(isinstance(signal.get(key), str) and signal[key].strip() for key in ("id", "address", "label", "group", "kind"))
+            for signal in catalog
+        ):
+            raise ValueError("engine_digital_signals entries are invalid.")
+        if any(not isinstance(aliases, list) or not all(isinstance(alias, str) for alias in aliases) for aliases in mapping.values()):
+            raise ValueError("Engine digital mappings must contain arrays of strings.")
     # Reject non-standard JSON numbers such as NaN and Infinity.
     json.dumps(config, allow_nan=False)
 

@@ -5,15 +5,15 @@
       "mmsi": "563034300",
       "name": "MARINE ROSE",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": 1.267085,
-        "longitude": 103.79315,
+        "latitude": 1.3010433333333333,
+        "longitude": 103.98381166666667,
         "speed": 0.1,
-        "course": 9,
-        "timestamp": "2026-10-24T14:03:28Z",
+        "course": 330.1,
+        "timestamp": "2026-10-29T13:47:04Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -21,15 +21,15 @@
       "mmsi": "352004552",
       "name": "TRUONG MINH DREAM 01",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": -30.82388,
-        "longitude": 31.07173,
-        "speed": 8.8,
-        "course": 40.3,
-        "timestamp": "2026-10-24T14:26:59Z",
+        "latitude": -29.54139,
+        "longitude": 32.16435666666667,
+        "speed": 7.9,
+        "course": 34.9,
+        "timestamp": "2026-10-25T01:52:08Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -37,15 +37,15 @@
       "mmsi": "352003265",
       "name": "TRUONG MINH DREAM 05",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": 36.252426666666665,
-        "longitude": -4.981905,
-        "speed": 1.8,
-        "course": 12,
-        "timestamp": "2026-10-24T14:26:51Z",
+        "latitude": 49.57692,
+        "longitude": -3.5975566666666667,
+        "speed": 10.6,
+        "course": 62.4,
+        "timestamp": "2026-10-29T12:54:24Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -53,15 +53,15 @@
       "mmsi": "538011476",
       "name": "DUBAI WORLD",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": 1.2654283333333334,
-        "longitude": 104.18359666666667,
-        "speed": 12,
-        "course": 81.6,
-        "timestamp": "2026-10-16T10:41:31Z",
+        "latitude": 25.39427166666667,
+        "longitude": 120.84870500000001,
+        "speed": 11.3,
+        "course": 33.7,
+        "timestamp": "2026-10-25T15:01:31Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -69,7 +69,7 @@
       "mmsi": "538011512",
       "name": "DUBAI NATURE",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
         "latitude": 25.199605,
         "longitude": 56.487761666666664,
@@ -77,7 +77,7 @@
         "course": null,
         "timestamp": "2026-09-04T00:13:28Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -85,15 +85,15 @@
       "mmsi": "352002909",
       "name": "TRUONG MINH DREAM 02",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": 20.886771666666668,
-        "longitude": 107.25501333333334,
-        "speed": 0,
-        "course": 185.3,
-        "timestamp": "2026-10-22T06:58:44Z",
+        "latitude": 20.77603,
+        "longitude": 107.26103166666667,
+        "speed": 7.3,
+        "course": 208.6,
+        "timestamp": "2026-10-24T16:00:04Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -101,15 +101,15 @@
       "mmsi": "352003269",
       "name": "TRUONG MINH DREAM 06",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": 20.875785,
-        "longitude": 107.07082,
+        "latitude": 20.877063333333336,
+        "longitude": 107.06980666666666,
         "speed": 0,
-        "course": 146,
-        "timestamp": "2026-10-24T14:12:52Z",
+        "course": 0,
+        "timestamp": "2026-10-25T18:03:45Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -117,15 +117,15 @@
       "mmsi": "538011580",
       "name": "DUBAI ECO",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": -25.776556666666668,
-        "longitude": -48.28416,
+        "latitude": -25.773464999999998,
+        "longitude": -48.283515,
         "speed": 0.1,
-        "course": 35.5,
-        "timestamp": "2026-10-24T10:14:34Z",
+        "course": 342.4,
+        "timestamp": "2026-10-29T13:50:35Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -133,15 +133,15 @@
       "mmsi": "538011581",
       "name": "DUBAI EARTH",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": -35.0262,
-        "longitude": 19.571340000000003,
-        "speed": 11.4,
-        "course": 108.8,
-        "timestamp": "2026-10-19T12:13:55Z",
+        "latitude": -20.303933333333337,
+        "longitude": 55.39483166666666,
+        "speed": 11.9,
+        "course": 51.9,
+        "timestamp": "2026-10-27T18:48:15Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -149,7 +149,7 @@
       "mmsi": "538011583",
       "name": "DUBAI OCEAN",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
         "latitude": 21.048513333333336,
         "longitude": 68.15950000000001,
@@ -157,7 +157,7 @@
         "course": 16.3,
         "timestamp": "2026-10-19T02:22:39Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -165,15 +165,15 @@
       "mmsi": "538011584",
       "name": "DUBAI SKY",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": 36.868505,
-        "longitude": -75.86480333333334,
-        "speed": 10.1,
-        "course": 121.6,
-        "timestamp": "2026-09-30T01:20:12Z",
+        "latitude": -35.09932,
+        "longitude": 19.909393333333334,
+        "speed": 11.4,
+        "course": 100.5,
+        "timestamp": "2026-10-25T02:15:15Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -181,15 +181,15 @@
       "mmsi": "525110092",
       "name": "SHANAYA",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": -5.92772,
-        "longitude": 105.97633833333333,
-        "speed": 0,
-        "course": 304.2,
-        "timestamp": "2026-10-24T14:27:07Z",
+        "latitude": -5.908024999999999,
+        "longitude": 105.98060666666667,
+        "speed": 6.7,
+        "course": 76.2,
+        "timestamp": "2026-10-29T13:51:27Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -197,15 +197,15 @@
       "mmsi": "563024500",
       "name": "MARINE QUEENIE",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": 1.2999033333333334,
-        "longitude": 104.04612,
-        "speed": 7.4,
-        "course": 242,
-        "timestamp": "2026-10-24T14:27:03Z",
+        "latitude": 1.2779983333333333,
+        "longitude": 103.974835,
+        "speed": 2.6,
+        "course": 81,
+        "timestamp": "2026-10-29T08:16:04Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -213,15 +213,15 @@
       "mmsi": "563038700",
       "name": "MARINE SELENA",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": 1.1938916666666666,
-        "longitude": 103.74268333333333,
-        "speed": 0.1,
-        "course": 108.4,
-        "timestamp": "2026-10-24T10:13:07Z",
+        "latitude": 1.27292,
+        "longitude": 103.92841666666666,
+        "speed": 9,
+        "course": 23.9,
+        "timestamp": "2026-10-29T07:42:57Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     },
     {
@@ -229,17 +229,17 @@
       "mmsi": "563038800",
       "name": "MARINE TINA",
       "enabled": true,
-      "last_checked_at": "2026-10-24T14:27:26.358313+00:00",
+      "last_checked_at": "2026-10-29T13:52:21.773134+00:00",
       "position": {
-        "latitude": 1.2828283333333335,
-        "longitude": 103.942375,
-        "speed": 0,
-        "course": 170,
-        "timestamp": "2026-10-24T10:17:33Z",
+        "latitude": 1.2385533333333332,
+        "longitude": 103.696985,
+        "speed": 1.1,
+        "course": 217.6,
+        "timestamp": "2026-10-29T02:30:16Z",
         "provider": "OpenWaters",
-        "received_at": "2026-10-24T14:27:26.358313+00:00"
+        "received_at": "2026-10-29T13:52:21.773134+00:00"
       }
     }
   ],
-  "last_poll_at": "2026-10-24T14:27:26.358313+00:00"
+  "last_poll_at": "2026-10-29T13:52:21.773134+00:00"
 }

@@ -9,7 +9,7 @@ const initialRange = (timestamp) => {
   return { start: inputTime(end - 24 * 3600000), end: inputTime(end) };
 };
 
-export default function EngineTrendChart({ vessel, serialNo, channel, latestTimestampMs }) {
+export default function EngineTrendChart({ vessel, serialNo, channel, latestTimestampMs, onPointSelect, onClose }) {
   const [draft, setDraft] = useState(() => initialRange(latestTimestampMs));
   const [range, setRange] = useState(draft);
   const [records, setRecords] = useState([]);
@@ -50,9 +50,12 @@ export default function EngineTrendChart({ vessel, serialNo, channel, latestTime
   return (
     <section className="mt-4 rounded-lg border border-slate-700 bg-slate-800/90 p-4" aria-label="Engine history">
       <div className="mb-4 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+      <div className="flex min-w-0 items-center gap-3">
       <h2 className="min-w-0 text-lg font-semibold text-slate-100" aria-live="polite">
         Engine history{name ? ` — ${name}` : ""}
       </h2>
+      <button type="button" onClick={onClose} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-600 text-lg text-slate-300 transition hover:border-red-500 hover:bg-red-950/40 hover:text-red-200" aria-label="Close engine history" title="Close engine history">×</button>
+      </div>
       <form className="flex flex-wrap items-end gap-3 xl:ml-auto xl:shrink-0 xl:justify-end" onSubmit={(event) => {
         event.preventDefault();
         const start = Date.parse(`${draft.start}:00Z`);
@@ -79,6 +82,7 @@ export default function EngineTrendChart({ vessel, serialNo, channel, latestTime
       <div className="relative" aria-busy={loading}>
         <TimeSeriesLineChart chartData={data} series={series} rangeStartMs={startMs} rangeEndMs={endMs}
           yAxisName={channel?.unit ?? ""} chartHeight={520}
+          onPointClick={(timestampMs) => onPointSelect?.(timestampMs)}
           emptyMessage={loading ? "" : error ? "Unable to load history." : !name ? "" : "No data returned for the selected window."} />
         {loading ? (
           <div role="status" className="absolute inset-0 flex items-center justify-center rounded-xl bg-slate-950/40 backdrop-blur-[1px]">

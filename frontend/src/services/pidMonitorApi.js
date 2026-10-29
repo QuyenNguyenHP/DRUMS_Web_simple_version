@@ -26,7 +26,7 @@ const readJsonResponse = async (response) => {
  *   meta: { pollIntervalMs: 2000 }
  * }
  */
-export const fetchEngineMonitorData = async ({ vessel, engine, signal } = {}) => {
+export const fetchEngineMonitorData = async ({ vessel, engine, timestampMs, signal } = {}) => {
   const url = new URL(ENGINE_MONITOR_ENDPOINT, window.location.origin);
 
   if (vessel) {
@@ -35,6 +35,10 @@ export const fetchEngineMonitorData = async ({ vessel, engine, signal } = {}) =>
 
   if (engine) {
     url.searchParams.set("engine", engine);
+  }
+
+  if (Number.isFinite(timestampMs)) {
+    url.searchParams.set("timestampMs", String(Math.trunc(timestampMs)));
   }
 
   const response = await fetch(url.pathname + url.search, {

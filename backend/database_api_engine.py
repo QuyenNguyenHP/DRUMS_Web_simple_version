@@ -6,7 +6,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from flask import Blueprint, jsonify, request
-from engine_mapping_config import get_engine_svg_mapping
+from engine_mapping_config import get_engine_svg_mapping, resolve_engine_digital_config
+from database_api_overview import CONFIG
 
 from database_api_overview import (
     LATEST_TIMESTAMP_COLUMN,
@@ -109,10 +110,13 @@ def map_engine_snapshot_to_svg_values(
     return values, sorted(matched_ids), unmatched_channels
 
 
-def build_engine_payload(vessel: str, engine_key: str) -> dict[str, Any]:
+def build_engine_payload(
+    vessel: str, engine_key: str, selected_timestamp_ms: int | None = None
+) -> dict[str, Any]:
     vessel_config = get_vessel_config(vessel)
     engine = get_vessel_engine(vessel_config, engine_key)
     engine_svg_mapping = get_engine_svg_mapping(vessel_config, engine)
+    digital_catalog, digital_mapping = resolve_engine_digital_config(CONFIG, vessel_config)
     binding_cache_key = (vessel, engine_key)
     engine_binding_lookup = ENGINE_BINDING_LOOKUP_CACHE.get(binding_cache_key)
 
@@ -168,31 +172,44 @@ def build_engine_payload(vessel: str, engine_key: str) -> dict[str, Any]:
                     cache_key = (vessel, engine_key, latest_data_timestamp_ms)
                     cached_payload = ENGINE_PAYLOAD_CACHE.get(cache_key)
 
-                    if cached_payload is not None:
+                    if selected_timestamp_ms is None and cached_payload is not None:
                         return cached_payload
 
-                    # Point lookups avoid a full history scan when an engine trails last_ts.
-                    timestamp_candidates = [
-                        latest_data_timestamp - timedelta(seconds=offset)
-                        for offset in range(ENGINE_SNAPSHOT_LOOKBACK_SECONDS + 1)
-                    ]
-                    timestamp_placeholders = ", ".join(
-                        ["%s"] * len(timestamp_candidates)
-                    )
-                    cursor.execute(
-                        f"""
-                        SELECT {quoted_timestamp_column} AS snapshotTimestamp
-                        FROM {quoted_data_table}
-                        WHERE {quoted_serial_column} = %s
-                          AND {quoted_timestamp_column} IN ({timestamp_placeholders})
-                        ORDER BY {quoted_timestamp_column} DESC
-                        LIMIT 1
-                        """,
-                        (
-                            engine.get("serialNo", ""),
-                            *timestamp_candidates,
-                        ),
-                    )
+                    if selected_timestamp_ms is not None:
+                        selected_timestamp = datetime.fromtimestamp(
+                            selected_timestamp_ms / 1000, timezone.utc
+                        ).replace(tzinfo=None)
+                        cursor.execute(
+                            f"""
+                            SELECT {quoted_timestamp_column} AS snapshotTimestamp
+                            FROM {quoted_data_table}
+                            WHERE {quoted_serial_column} = %s
+                              AND {quoted_timestamp_column} <= %s
+                            ORDER BY {quoted_timestamp_column} DESC
+                            LIMIT 1
+                            """,
+                            (engine.get("serialNo", ""), selected_timestamp),
+                        )
+                    else:
+                        # Point lookups avoid a full history scan when an engine trails last_ts.
+                        timestamp_candidates = [
+                            latest_data_timestamp - timedelta(seconds=offset)
+                            for offset in range(ENGINE_SNAPSHOT_LOOKBACK_SECONDS + 1)
+                        ]
+                        timestamp_placeholders = ", ".join(
+                            ["%s"] * len(timestamp_candidates)
+                        )
+                        cursor.execute(
+                            f"""
+                            SELECT {quoted_timestamp_column} AS snapshotTimestamp
+                            FROM {quoted_data_table}
+                            WHERE {quoted_serial_column} = %s
+                              AND {quoted_timestamp_column} IN ({timestamp_placeholders})
+                            ORDER BY {quoted_timestamp_column} DESC
+                            LIMIT 1
+                            """,
+                            (engine.get("serialNo", ""), *timestamp_candidates),
+                        )
                     snapshot_row = cursor.fetchone() or {}
                     snapshot_timestamp = snapshot_row.get("snapshotTimestamp")
 
@@ -226,6 +243,23 @@ def build_engine_payload(vessel: str, engine_key: str) -> dict[str, Any]:
         engine_label=engine.get("label", engine_key),
         latest_timestamp=snapshot_timestamp,
     )
+    digital_lookup = build_engine_binding_lookup(digital_mapping)
+    digital_values: dict[str, Any] = {}
+    for row in snapshot_rows:
+        signal_id = digital_lookup.get(
+            normalize_engine_channel_name(row.get("channelDescription", ""))
+        )
+        if signal_id:
+            digital_values[signal_id] = row.get("value")
+
+    digital_signals = [
+        {
+            **signal,
+            "value": digital_values.get(signal.get("id")),
+            "mapped": signal.get("id") in digital_values,
+        }
+        for signal in digital_catalog
+    ]
     # Clear vessel fields not supported by this engine instead of leaving SVG samples.
     for configured_element_id in set(vessel_config.get("engine_svg_mapping") or {}) | set(engine_svg_mapping):
         values.setdefault(configured_element_id, "--")
@@ -234,6 +268,7 @@ def build_engine_payload(vessel: str, engine_key: str) -> dict[str, Any]:
         "page": "engine",
         "values": values,
         "records": snapshot_rows,
+        "digitalSignals": digital_signals,
         "channels": {
             element_id: {
                 "channelDescription": row["channelDescription"],
@@ -264,6 +299,7 @@ def build_engine_payload(vessel: str, engine_key: str) -> dict[str, Any]:
             "latestDataTimestampLabel": format_engine_timestamp_label(
                 latest_data_timestamp
             ),
+            "selectedTimestampMs": selected_timestamp_ms,
             "matchedElementIds": matched_element_ids,
             "matchedElementCount": len(matched_element_ids),
             "configuredElementCount": sum(bool(aliases) for aliases in engine_svg_mapping.values()),
@@ -280,7 +316,8 @@ def build_engine_payload(vessel: str, engine_key: str) -> dict[str, Any]:
     for stale_cache_key in stale_cache_keys:
         del ENGINE_PAYLOAD_CACHE[stale_cache_key]
 
-    ENGINE_PAYLOAD_CACHE[(vessel, engine_key, latest_data_timestamp_ms)] = payload
+    if selected_timestamp_ms is None:
+        ENGINE_PAYLOAD_CACHE[(vessel, engine_key, latest_data_timestamp_ms)] = payload
     return payload
 
 
@@ -290,6 +327,7 @@ def get_engine_route() -> Any:
     try:
         vessel = request.args.get("vessel", default="", type=str).strip()
         engine_key = request.args.get("engine", default="", type=str).strip()
+        selected_timestamp_ms = request.args.get("timestampMs", default=None, type=int)
 
         if not vessel:
             raise ValueError("vessel is required.")
@@ -297,7 +335,10 @@ def get_engine_route() -> Any:
         if not engine_key:
             raise ValueError("engine is required.")
 
-        payload = build_engine_payload(vessel, engine_key)
+        if selected_timestamp_ms is not None and selected_timestamp_ms <= 0:
+            raise ValueError("timestampMs must be a positive Unix timestamp in milliseconds.")
+
+        payload = build_engine_payload(vessel, engine_key, selected_timestamp_ms)
         serialize_started = time.perf_counter()
         response = jsonify(payload)
         log_backend_timing(
