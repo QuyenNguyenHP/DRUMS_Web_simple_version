@@ -35,7 +35,7 @@ const isDigitalActive = (value) => {
   return ["true", "on", "active", "run", "running"].includes(normalized);
 };
 
-const DigitalSignalPanel = ({ signals = [], selectedTimestampMs, loading, onReturnLive }) => {
+const DigitalSignalPanel = ({ signals = [], selectedSignalId, selectedTimestampMs, loading, onSignalSelect, onReturnLive }) => {
   const midpoint = Math.ceil(signals.length / 2);
   const columns = [signals.slice(0, midpoint), signals.slice(midpoint)];
   const groupColumn = (columnSignals) => columnSignals.reduce((result, signal) => {
@@ -84,11 +84,19 @@ const DigitalSignalPanel = ({ signals = [], selectedTimestampMs, loading, onRetu
                     ? alarm ? "border-red-500 bg-red-950/70 text-red-200" : "border-emerald-500 bg-emerald-950/70 text-emerald-200"
                     : alarm ? "border-emerald-700/60 bg-emerald-950/30 text-emerald-300" : "border-slate-600 bg-slate-800 text-slate-300";
                 return (
-                  <div key={signal.id} className="grid grid-cols-[54px_minmax(0,1fr)_68px] items-center gap-2 px-3 py-2 text-xs">
+                  <button
+                    key={signal.id}
+                    type="button"
+                    disabled={!signal.channelDescription}
+                    aria-pressed={signal.id === selectedSignalId}
+                    title={signal.channelDescription ? `View history: ${signal.label}` : "No mapped history channel"}
+                    onClick={() => onSignalSelect?.(signal)}
+                    className="grid w-full grid-cols-[54px_minmax(0,1fr)_68px] items-center gap-2 px-3 py-2 text-left text-xs transition enabled:cursor-pointer enabled:hover:bg-cyan-950/35 disabled:cursor-default aria-pressed:bg-cyan-950/60 aria-pressed:ring-1 aria-pressed:ring-inset aria-pressed:ring-cyan-500/60"
+                  >
                     <span className="font-mono text-slate-500">{signal.address}</span>
                     <span className="leading-5 text-slate-200">{signal.label}</span>
                     <span className={`rounded border px-2 py-1 text-center text-[10px] font-semibold uppercase ${stateClass}`}>{stateLabel}</span>
-                  </div>
+                  </button>
                 );
                   })}
                 </div>
@@ -166,16 +174,24 @@ const EnginePage = ({ user, onLogout }) => {
   const [selectedEngine, setSelectedEngine] = useState("");
   const [vesselError, setVesselError] = useState("");
   const [selectedElementId, setSelectedElementId] = useState("");
+  const [selectedDigitalSignalId, setSelectedDigitalSignalId] = useState("");
   const [selectedHistoryTimestampMs, setSelectedHistoryTimestampMs] = useState(null);
   const [historicalPayload, setHistoricalPayload] = useState(null);
   const [isHistoricalLoading, setIsHistoricalLoading] = useState(false);
   const currentPayload = payload?.meta?.vessel?.key === selectedVessel &&
     payload?.meta?.engine?.key === selectedEngine ? payload : null;
-  const selectedChannel = currentPayload?.channels?.[selectedElementId];
+  const selectedDigitalSignal = currentPayload?.digitalSignals?.find((signal) => signal.id === selectedDigitalSignalId);
+  const selectedChannel = selectedDigitalSignal?.channelDescription ? {
+    channelDescription: selectedDigitalSignal.channelDescription,
+    unit: selectedDigitalSignal.unit ?? "",
+    isDigital: true,
+  } : currentPayload?.channels?.[selectedElementId];
+  const displayPayload = historicalPayload ?? currentPayload;
   const selectDiagramChannel = (event) => {
     const elementId = event.target.closest("[data-channel-id]")?.getAttribute("data-channel-id");
     if (currentPayload?.channels?.[elementId]) {
       setSelectedElementId(elementId);
+      setSelectedDigitalSignalId("");
       setSelectedHistoryTimestampMs(null);
       setHistoricalPayload(null);
     }
@@ -183,6 +199,7 @@ const EnginePage = ({ user, onLogout }) => {
 
   useEffect(() => {
     setSelectedElementId("");
+    setSelectedDigitalSignalId("");
     setSelectedHistoryTimestampMs(null);
     setHistoricalPayload(null);
   }, [selectedVessel, selectedEngine]);
@@ -227,8 +244,8 @@ const EnginePage = ({ user, onLogout }) => {
     ? payload.meta.unmatchedChannels
     : [];
   const renderedSvgMarkup = useMemo(
-    () => renderSvgValues(svgMarkup, currentPayload, selectedElementId),
-    [currentPayload, svgMarkup, selectedElementId]
+    () => renderSvgValues(svgMarkup, displayPayload, selectedElementId),
+    [displayPayload, svgMarkup, selectedElementId]
   );
 
   useEffect(() => {
@@ -242,7 +259,10 @@ const EnginePage = ({ user, onLogout }) => {
         }
 
         const nextVessels = Array.isArray(response?.vessels) ? response.vessels : [];
-        const firstVessel = nextVessels.find((vessel) => vessel.value === requestedVessel) ?? nextVessels[0] ?? null;
+        const firstVessel = nextVessels.find((vessel) => vessel.value === requestedVessel)
+          ?? nextVessels.find((vessel) => vessel.value?.toLowerCase() === "db66-02")
+          ?? nextVessels[0]
+          ?? null;
         const firstEngine = firstVessel?.engines?.find((engine) => engine.key === requestedEngine) ?? firstVessel?.engines?.[0];
         setVesselOptions(nextVessels);
         setSelectedVessel(firstVessel?.value ?? "");
@@ -405,6 +425,9 @@ const EnginePage = ({ user, onLogout }) => {
                     </strong>
                   </span>
                 ) : null}
+                <span className={historicalPayload ? "font-semibold text-cyan-200" : ""}>
+                  {historicalPayload ? "Historical time" : "Data time"}: {displayPayload?.meta?.latestTimestampLabel ?? "--"}
+                </span>
                 </div>
               </div>
               {vesselError ? (
@@ -473,7 +496,7 @@ const EnginePage = ({ user, onLogout }) => {
           </div>
           {selectedChannel ? (
             <EngineTrendChart
-              key={`${selectedVessel}:${selectedEngine}:${selectedElementId}`}
+              key={`${selectedVessel}:${selectedEngine}:${selectedElementId || selectedDigitalSignalId}`}
               vessel={selectedVessel}
               serialNo={selectedEngineOption?.serialNo}
               channel={selectedChannel}
@@ -481,16 +504,27 @@ const EnginePage = ({ user, onLogout }) => {
               onPointSelect={setSelectedHistoryTimestampMs}
               onClose={() => {
                 setSelectedElementId("");
+                setSelectedDigitalSignalId("");
                 setSelectedHistoryTimestampMs(null);
                 setHistoricalPayload(null);
               }}
             />
           ) : null}
           <DigitalSignalPanel
-            signals={(historicalPayload ?? currentPayload)?.digitalSignals}
+            signals={displayPayload?.digitalSignals}
+            selectedSignalId={selectedDigitalSignalId}
             selectedTimestampMs={historicalPayload?.meta?.latestTimestampMs ?? selectedHistoryTimestampMs}
             loading={isHistoricalLoading}
-            onReturnLive={() => setSelectedHistoryTimestampMs(null)}
+            onSignalSelect={(signal) => {
+              setSelectedDigitalSignalId(signal.id);
+              setSelectedElementId("");
+              setSelectedHistoryTimestampMs(null);
+              setHistoricalPayload(null);
+            }}
+            onReturnLive={() => {
+              setSelectedHistoryTimestampMs(null);
+              setHistoricalPayload(null);
+            }}
           />
         </section>
       </main>

@@ -252,14 +252,26 @@ def build_engine_payload(
         if signal_id:
             digital_values[signal_id] = row.get("value")
 
-    digital_signals = [
-        {
+    snapshot_rows_by_channel = {
+        normalize_engine_channel_name(row.get("channelDescription", "")): row
+        for row in snapshot_rows
+    }
+    digital_signals = []
+    for signal in digital_catalog:
+        signal_id = signal.get("id")
+        aliases = digital_mapping.get(signal_id, [])
+        matched_row = next(
+            (snapshot_rows_by_channel.get(normalize_engine_channel_name(alias)) for alias in aliases
+             if snapshot_rows_by_channel.get(normalize_engine_channel_name(alias))),
+            None,
+        )
+        digital_signals.append({
             **signal,
-            "value": digital_values.get(signal.get("id")),
-            "mapped": signal.get("id") in digital_values,
-        }
-        for signal in digital_catalog
-    ]
+            "value": digital_values.get(signal_id),
+            "mapped": signal_id in digital_values,
+            "channelDescription": matched_row.get("channelDescription") if matched_row else (aliases[0] if aliases else ""),
+            "unit": matched_row.get("unit", "") if matched_row else "",
+        })
     # Clear vessel fields not supported by this engine instead of leaving SVG samples.
     for configured_element_id in set(vessel_config.get("engine_svg_mapping") or {}) | set(engine_svg_mapping):
         values.setdefault(configured_element_id, "--")

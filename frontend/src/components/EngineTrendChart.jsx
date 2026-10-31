@@ -44,8 +44,11 @@ export default function EngineTrendChart({ vessel, serialNo, channel, latestTime
   const data = useMemo(() => buildTrendChartData(records), [records]);
   const series = useMemo(() => name ? [{
     name, dataKey: trendSeriesKey(serialNo, name), unit: channel?.unit ?? "",
-    color: "#38bdf8", precision: 2,
-  }] : [], [name, serialNo, channel?.unit]);
+    color: "#38bdf8", precision: channel?.isDigital ? 0 : 2,
+    smooth: channel?.isDigital ? false : 0.22,
+    step: channel?.isDigital ? "end" : undefined,
+    showSymbol: Boolean(channel?.isDigital),
+  }] : [], [name, serialNo, channel?.unit, channel?.isDigital]);
 
   return (
     <section className="mt-4 rounded-lg border border-slate-700 bg-slate-800/90 p-4" aria-label="Engine history">
@@ -81,7 +84,7 @@ export default function EngineTrendChart({ vessel, serialNo, channel, latestTime
       {validation || error ? <p role="alert" className="mb-3 text-sm text-red-300">{validation || error}</p> : null}
       <div className="relative" aria-busy={loading}>
         <TimeSeriesLineChart chartData={data} series={series} rangeStartMs={startMs} rangeEndMs={endMs}
-          yAxisName={channel?.unit ?? ""} chartHeight={520}
+          yAxisName={channel?.isDigital ? "State (0/1)" : channel?.unit ?? ""} chartHeight={520}
           onPointClick={(timestampMs) => onPointSelect?.(timestampMs)}
           emptyMessage={loading ? "" : error ? "Unable to load history." : !name ? "" : "No data returned for the selected window."} />
         {loading ? (

@@ -829,7 +829,135 @@
           "serialNo": "STBD DK636E0038",
           "engine_svg_mapping": "h429_main_engine"
         }
-      ]
+      ],
+      "engine_digital_mapping": {
+        "lo_filter_dp_high": [
+          "LUB OIL FILTER DIFFERENTIAL PRESSURE HIGH"
+        ],
+        "tc_lo_pressure_low": [
+          "T/C LUB OIL PRESSURE LOW"
+        ],
+        "fo_leak_tank_level_high": [
+          "FUEL OIL LEAK TANK LEVEL HIGH"
+        ],
+        "engine_run": [
+          "ENGINE RUN"
+        ],
+        "ready_to_start": [
+          "READY TO START"
+        ],
+        "over_speed_stop": [
+          "OVER SPEED (STOP)"
+        ],
+        "ht_cw_outlet_temp_stop_high": [
+          "H.T. WATER TEMPERATURE HIGH (STOP)"
+        ],
+        "lo_inlet_pressure_stop_low": [
+          "LUB OIL PRESSURE LOW (STOP)"
+        ],
+        "emergency_stop_remote_local": [
+          "EMERGENCY STOP (REMOTE/LOCAL)"
+        ],
+        "start_failure": [
+          "START FAILURE"
+        ],
+        "priming_pump_thermal_failure": [
+          "PRIMING PUMP TERMAL FAILURE"
+        ],
+        "priming_lo_pressure_low": [
+          "PRIMING LUB OIL PRESSURE LOW"
+        ],
+        "priming_pump_run": [
+          "PRIMING PUMP RUN"
+        ],
+        "system_failure": [
+          "SYSTEM FAILURE"
+        ],
+        "control_module_failure": [
+          "CONTROL MODULE FAILURE"
+        ],
+        "safety_module_failure": [
+          "SAFTY MODULE FAILURE"
+        ],
+        "ecd_link_failure": [
+          "LINK TO ENGINE CONDITION DISPLAY FAILURE"
+        ],
+        "remote_io1_link_failure": [
+          "LINK TO REMOTE I/O 1 FAILURE"
+        ],
+        "remote_io2_link_failure": [
+          "LINK TO REMOTE I/O 2 FAILURE"
+        ],
+        "external_emergency_stop": [
+          "EMERGENCY STOP SWITCH OF EXT. (DISCONNECTION)"
+        ],
+        "ecd_emergency_stop": [
+          "EMERGENCY STOP SWITCH ON ECD (DISCONNECTION)"
+        ],
+        "ht_cw_temp_switch_high": [
+          "H.T. WATER TEMPERATURE HIGH"
+        ],
+        "lo_pressure_switch_low": [
+          "LUB OIL PRESSURE LOW"
+        ],
+        "ht_cw_outlet_temp_sensor_failure": [
+          "H.T. WATER TEMP. ENGINE OUTLET SENSOR FAILURE"
+        ],
+        "lo_inlet_temp_sensor_failure": [
+          "LUB OIL TEMP. ENGINE INLET SENSOR FAILURE"
+        ],
+        "emergency_stop_solenoid": [
+          "EMERGENCY STOP SOLENOID (DISCONNECTION)"
+        ],
+        "cyl1_exhaust_temp_sensor_failure": [
+          "No.1CYL. EXH. GAS TEMP. SENSOR FAILURE"
+        ],
+        "cyl2_exhaust_temp_sensor_failure": [
+          "No.2CYL. EXH. GAS TEMP. SENSOR FAILURE"
+        ],
+        "cyl3_exhaust_temp_sensor_failure": [
+          "No.3CYL. EXH. GAS TEMP. SENSOR FAILURE"
+        ],
+        "cyl4_exhaust_temp_sensor_failure": [
+          "No.4CYL. EXH. GAS TEMP. SENSOR FAILURE"
+        ],
+        "cyl5_exhaust_temp_sensor_failure": [
+          "No.5CYL. EXH. GAS TEMP. SENSOR FAILURE"
+        ],
+        "cyl6_exhaust_temp_sensor_failure": [
+          "No.6CYL. EXH. GAS TEMP. SENSOR FAILURE"
+        ],
+        "tc_inlet1_temp_sensor_failure": [
+          "EXH. GAS TEMP. T/C INLET 1 SENSOR FAILURE"
+        ],
+        "tc_inlet2_temp_sensor_failure": [
+          "EXH. GAS TEMP. T/C INLET 2 SENSOR FAILURE"
+        ],
+        "tc_outlet_temp_sensor_failure": [
+          "EXH. GAS TEMP. T/C OUTLET SENSOR FAILURE"
+        ],
+        "ht_cw_inlet_pressure_sensor_failure": [
+          "H.T. WATER PRESS. INLET SENSOR FAILURE"
+        ],
+        "lt_cw_inlet_pressure_sensor_failure": [
+          "L.T. WATER PRESS. INLET SENSOR FAILURE"
+        ],
+        "starting_air_pressure_sensor_failure": [
+          "STARTING AIR PRESS SENSOR FAILURE"
+        ],
+        "fo_inlet_pressure_sensor_failure": [
+          "FUEL OIL TEMP. ENGINE INLET SENSOR FAILURE"
+        ],
+        "speed_pickup_sensor_failure": [
+          "ALL SPEED PICKUP SENSOR FAILURE"
+        ],
+        "load_input_failure": [
+          "LOAD INPUT FAILURE"
+        ],
+        "lo_inlet_pressure_sensor_failure": [
+          "LUB OIL PRESSURE SENSOR FAILURE"
+        ]
+      }
     },
     "DB45-01": {
       "label": "DB45-01",

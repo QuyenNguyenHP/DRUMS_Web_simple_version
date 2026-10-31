@@ -250,6 +250,7 @@ const buildChartOption = ({
         showSymbol: seriesItem.showSymbol ?? false,
         symbolSize: seriesItem.symbolSize ?? 7,
         smooth: seriesItem.smooth,
+        step: seriesItem.step,
         lineStyle: {
           width: seriesItem.lineWidth,
         },

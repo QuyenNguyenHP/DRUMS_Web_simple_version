@@ -138,7 +138,9 @@ const GraphPanel = ({ onUpdated }) => {
         }
 
         const nextVessels = Array.isArray(payload?.vessels) ? payload.vessels : [];
-        const firstVessel = nextVessels[0] ?? null;
+        const firstVessel = nextVessels.find((vessel) => vessel.value?.toLowerCase() === "db66-02")
+          ?? nextVessels[0]
+          ?? null;
         setOverviewConfig(nextVessels);
         setSelectedVessel(firstVessel?.value ?? "");
         setSelectedEngines(getDefaultEngineKeys(firstVessel?.engines));

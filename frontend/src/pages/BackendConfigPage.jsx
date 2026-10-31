@@ -8,50 +8,55 @@ const fieldClass = "rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 te
 
 const MappingEditor = ({ authToken, config, onChange }) => {
   const [mappingType, setMappingType] = useState("digital");
-  const [profileName, setProfileName] = useState("truong_minh");
-  const [vesselKey, setVesselKey] = useState("");
-  const [engineKey, setEngineKey] = useState("");
+  const [fleetSelection, setFleetSelection] = useState("profile:truong_minh");
   const [channels, setChannels] = useState([]);
   const [loadingChannels, setLoadingChannels] = useState(false);
   const [channelError, setChannelError] = useState("");
   const field = mappingType === "digital" ? "engine_digital_mapping" : "engine_svg_mapping";
   const sharedSection = mappingType === "digital" ? "engine_digital_mappings" : "engine_svg_mappings";
   const profileNames = Object.keys(config?.[sharedSection] ?? {});
-  const vesselKeys = Object.entries(config?.vessels ?? {})
-    .filter(([, item]) => item[field] === profileName ||
-      (item.engines ?? []).some((engine) => engine[field] === profileName))
-    .map(([key]) => key);
-  const vessel = config?.vessels?.[vesselKey];
-  const engines = vessel?.engines ?? [];
-  const selectedEngine = engines.find((engine) => engine.key === engineKey);
+  const fleetOptions = useMemo(() => {
+    const vessels = Object.entries(config?.vessels ?? {});
+    const sharedProfiles = profileNames.map((name) => {
+      const vesselKeys = vessels
+        .filter(([, item]) => item[field] === name || (item.engines ?? []).some((engine) => engine[field] === name))
+        .map(([key]) => key);
+      return { value: `profile:${name}`, label: name, profile: name, vesselKeys, sourceVessel: vesselKeys[0] ?? "" };
+    });
+    const h429 = config?.vessels?.H429;
+    const h429Option = h429 && typeof h429 === "object"
+      ? [{ value: "vessel:H429", label: h429.label || "H429", vesselKey: "H429", vesselKeys: ["H429"], sourceVessel: "H429" }]
+      : [];
+    return [...h429Option, ...sharedProfiles];
+  }, [config, field, profileNames.join("|")]);
+  const selectedFleet = fleetOptions.find((option) => option.value === fleetSelection) ?? fleetOptions[0];
 
   useEffect(() => {
-    if (!profileNames.includes(profileName)) setProfileName(profileNames[0] ?? "");
-  }, [profileNames.join("|"), profileName]);
+    if (!fleetOptions.some((option) => option.value === fleetSelection)) setFleetSelection(fleetOptions[0]?.value ?? "");
+  }, [fleetOptions, fleetSelection]);
 
   useEffect(() => {
-    if (!vesselKeys.includes(vesselKey)) {
-      setVesselKey(vesselKeys[0] ?? "");
-      setEngineKey("");
+    if (!selectedFleet?.sourceVessel) {
+      setChannels([]);
+      return undefined;
     }
-  }, [profileName, vesselKeys.join("|"), vesselKey]);
-
-  useEffect(() => {
-    if (!vesselKey) return undefined;
     let active = true;
     setLoadingChannels(true);
     setChannelError("");
-    fetchMappingChannels(authToken, { vessel: vesselKey, serialNo: selectedEngine?.serialNo })
+    fetchMappingChannels(authToken, { vessel: selectedFleet.sourceVessel })
       .then((payload) => { if (active) setChannels(Array.isArray(payload?.channels) ? payload.channels : []); })
       .catch((cause) => { if (active) { setChannels([]); setChannelError(cause.message); } })
       .finally(() => { if (active) setLoadingChannels(false); });
     return () => { active = false; };
-  }, [authToken, vesselKey, selectedEngine?.serialNo]);
+  }, [authToken, selectedFleet?.sourceVessel]);
 
-  const target = useMemo(() => ({
-    field, sharedSection, profile: profileName,
-    mapping: config?.[sharedSection]?.[profileName] ?? {},
-  }), [config, field, sharedSection, profileName]);
+  const target = useMemo(() => selectedFleet?.profile ? ({
+    kind: "profile", field, sharedSection, key: selectedFleet.profile,
+    mapping: config?.[sharedSection]?.[selectedFleet.profile] ?? {},
+  }) : ({
+    kind: "vessel", field, sharedSection, key: selectedFleet?.vesselKey ?? "",
+    mapping: config?.vessels?.[selectedFleet?.vesselKey]?.[field] ?? {},
+  }), [config, field, sharedSection, selectedFleet]);
 
   const rows = useMemo(() => {
     if (!target) return [];
@@ -62,46 +67,38 @@ const MappingEditor = ({ authToken, config, onChange }) => {
       key, label: key.replaceAll("_", " "), detail: "SVG", aliases,
     }));
   }, [config, mappingType, target]);
-  const affectedVessels = vesselKeys.map((key) => config.vessels[key].label || key);
+  const affectedVessels = (selectedFleet?.vesselKeys ?? []).map((key) => config.vessels[key].label || key);
 
   const updateMapping = (rowKey, channelDescription) => {
     const next = structuredClone(config);
-    const mapping = next[target.sharedSection][target.profile];
+    if (target.kind === "vessel" && !next.vessels[target.key][target.field]) next.vessels[target.key][target.field] = {};
+    const mapping = target.kind === "profile"
+      ? next[target.sharedSection][target.key]
+      : next.vessels[target.key][target.field];
     mapping[rowKey] = channelDescription ? [channelDescription] : [];
     onChange(next);
   };
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 md:grid-cols-2">
         <label className="grid gap-1 text-sm text-slate-300">Mapping type
-          <select className={fieldClass} value={mappingType} onChange={(event) => { setMappingType(event.target.value); setProfileName(""); }}>
+          <select className={fieldClass} value={mappingType} onChange={(event) => { setMappingType(event.target.value); setFleetSelection(""); }}>
             <option value="digital">Digital status</option><option value="svg">Engine SVG</option>
           </select>
         </label>
-        <label className="grid gap-1 text-sm text-slate-300">Fleet / company profile
-          <select className={fieldClass} value={profileName} onChange={(event) => { setProfileName(event.target.value); setVesselKey(""); setEngineKey(""); }}>
-            {profileNames.map((name) => <option key={name} value={name}>{name}</option>)}
-          </select>
-        </label>
-        <label className="grid gap-1 text-sm text-slate-300">Channel source vessel
-          <select className={fieldClass} value={vesselKey} onChange={(event) => { setVesselKey(event.target.value); setEngineKey(""); }}>
-            {vesselKeys.map((key) => <option key={key} value={key}>{config.vessels[key].label || key}</option>)}
-          </select>
-        </label>
-        <label className="grid gap-1 text-sm text-slate-300">Engine / channel source
-          <select className={fieldClass} value={engineKey} onChange={(event) => setEngineKey(event.target.value)}>
-            <option value="">All engines / vessel default</option>
-            {engines.map((engine) => <option key={engine.key} value={engine.key}>{engine.label} - {engine.serialNo}</option>)}
+        <label className="grid gap-1 text-sm text-slate-300">Fleet
+          <select className={fieldClass} value={selectedFleet?.value ?? ""} onChange={(event) => setFleetSelection(event.target.value)}>
+            {fleetOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
           </select>
         </label>
       </div>
       <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-400">
         <span>{loadingChannels ? "Loading database channels..." : `${channels.length} database channels available`}</span>
-        <span>Shared fleet profile: {target.profile || "--"}</span>
+        <span>Fleet mapping: {selectedFleet?.label || "--"}</span>
       </div>
       <p className="rounded-lg border border-sky-900/70 bg-sky-950/30 px-3 py-2 text-xs text-sky-200">
-        Applies to fleet vessels: {affectedVessels.join(", ") || "--"}. The selected vessel and engine are only used to load available database channels.
+        Applies to fleet vessels: {affectedVessels.join(", ") || "--"}. Database channels are loaded automatically for the selected fleet.
       </p>
       {channelError ? <p className="rounded-lg border border-red-800 bg-red-950/50 p-3 text-sm text-red-200">{channelError}</p> : null}
       <div className="overflow-hidden rounded-lg border border-slate-700">
