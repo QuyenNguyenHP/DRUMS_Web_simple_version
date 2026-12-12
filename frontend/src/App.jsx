@@ -15,6 +15,7 @@ import AdminPage from "./pages/AdminPage";
 import BackendConfigPage from "./pages/BackendConfigPage";
 import LoginPage from "./pages/LoginPage";
 import About from "./pages/About";
+import ProductShowcase from "./pages/ProductShowcase";
 import {
   clearStoredSession,
   loadStoredSession,
@@ -29,6 +30,10 @@ const PAGE_META = {
   "/about": {
     title: "DRUMS | Customizable Industrial Monitoring by Daikai",
     description: "Discover DRUMS by Daikai: customizable data collection, storage, visualization, and monitoring, from CPU board design to complete system integration.",
+  },
+  "/product-3d": {
+    title: "DRUMS 3D Product Explorer | DRUMS",
+    description: "Interactive 3D presentation of the DRUMS system for customers.",
   },
   "/admin/config": {
     title: "DRUMS APPLICATION",
@@ -108,6 +113,7 @@ function App() {
     <Routes>
       <Route path="/tracking-vessel" element={<TrackingVessel user={session.user} onLogout={handleLogout} />} />
       <Route path="/about" element={<About user={session.user} onLogout={handleLogout} />} />
+      <Route path="/product-3d" element={<ProductShowcase user={session.user} onLogout={handleLogout} />} />
       <Route
         path="/admin/config"
         element={isAdmin ? (
