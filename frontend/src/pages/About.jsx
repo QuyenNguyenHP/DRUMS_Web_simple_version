@@ -82,7 +82,7 @@ function EngineeringPhotoGallery({ group, folder, photos }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [file, caption] = photos[activeIndex];
-  const src = `/about/${folder}/${encodeURIComponent(file)}`;
+  const src = `/about-media/${folder}/${encodeURIComponent(file)}`;
 
   useEffect(() => {
     if (!isPlaying || photos.length < 2) return undefined;
@@ -237,7 +237,7 @@ export default function About({ user, onLogout }) {
         <NavigationSidebar className="w-full min-w-0 lg:w-56 lg:min-w-56" />
         <main className="about-page" ref={page} id="about-top">
           <section className="about-hero" aria-labelledby="about-title">
-            <img className="about-hero-image" src="/about/hero.jpg" alt="Container vessel sailing across blue ocean water" width="2048" height="1365" fetchPriority="high" />
+            <img className="about-hero-image" src="/about-media/hero.jpg" alt="Container vessel sailing across blue ocean water" width="2048" height="1365" fetchPriority="high" />
             <div className="about-hero-content">
               <p className="about-eyebrow">Daikai Engineering Pte Ltd</p>
               <h1 id="about-title"><span className="about-hero-title-line">Your equipment data.</span><br /><span>Clearer decisions.</span></h1>
@@ -495,7 +495,7 @@ export default function About({ user, onLogout }) {
             <div className="about-records" data-reveal>
               {[["Emarat", 6, "emarat-logo.png"], ["Jemla", 1, "jemla-logo.png"], ["Vitol", 4, "vitol-logo.png"], ["Truongminh", 4, "truongminh-logo.png"]].map(([name, count, logo]) => (
                 <article className="about-fleet-card" key={name}>
-                  <div className="about-fleet-logo"><img src={`/about/${logo}`} alt={`${name} logo`} loading="lazy" /></div>
+                  <div className="about-fleet-logo"><img src={`/about-media/${logo}`} alt={`${name} logo`} loading="lazy" /></div>
                   <h3>{name}</h3>
                   <div className="about-fleet-count">
                     <AboutIcon name="ship" badge />
