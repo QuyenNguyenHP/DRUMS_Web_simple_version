@@ -1,5 +1,13 @@
 import { loginUser } from "../services/authApi";
 import { LoginTemplate } from "../components/LoginTemplate.tsx";
+import { isMockApiEnabled } from "../mock/mockApi";
+
+const demoHint = (
+  <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "#94a3b8", textAlign: "center" }}>
+    Demo mode: sign in as <strong style={{ color: "#e2e8f0" }}>admin</strong> with any password.
+    All readings are simulated.
+  </p>
+);
 
 export default function LoginPage({ onLogin }) {
   const submit = async ({ username, password }) => {
@@ -13,6 +21,7 @@ export default function LoginPage({ onLogin }) {
       logoAlt="DRUMS"
       defaultUsername="admin"
       onSubmit={submit}
+      footerContent={isMockApiEnabled() ? demoHint : undefined}
     />
   );
 }

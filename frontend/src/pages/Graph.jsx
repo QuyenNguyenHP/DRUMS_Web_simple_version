@@ -87,6 +87,8 @@ const DateField = ({ label, value, onChange }) => (
   </label>
 );
 
+const NO_ENGINES = [];
+
 const getDefaultEngineKeys = (engines = []) => {
   const engine = engines.find((option) =>
     [option.key, option.label].some(
@@ -115,7 +117,9 @@ const GraphPanel = ({ onUpdated }) => {
 
   const selectedVesselOption =
     overviewConfig.find((option) => option.value === selectedVessel) ?? overviewConfig[0] ?? null;
-  const engineOptions = selectedVesselOption?.engines ?? [];
+  // Keep the fallback stable: a fresh [] on every render re-runs the engine
+  // effect below forever when no vessels load, freezing the whole app.
+  const engineOptions = selectedVesselOption?.engines ?? NO_ENGINES;
   const selectedEngineOptions = useMemo(
     () => engineOptions.filter((option) => selectedEngines.includes(option.key)),
     [engineOptions, selectedEngines]
@@ -171,7 +175,7 @@ const GraphPanel = ({ onUpdated }) => {
 
   useEffect(() => {
     if (engineOptions.length === 0) {
-      setSelectedEngines([]);
+      setSelectedEngines((current) => (current.length === 0 ? current : []));
       return;
     }
 

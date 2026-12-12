@@ -11,7 +11,14 @@ import {
 import App from "./App";
 import AppErrorBoundary from "./components/AppErrorBoundary";
 import reportWebVitals from "./reportWebVitals";
+import { installMockApi, isMockApiEnabled } from "./mock/mockApi";
 import "./global.css";
+
+// Demo mode (default): serve /api/* from generated data, no backend needed.
+// Build with VITE_USE_MOCK_API=false to use the real Flask backend again.
+if (isMockApiEnabled()) {
+  installMockApi();
+}
 
 const theme = createTheme({
   palette: {

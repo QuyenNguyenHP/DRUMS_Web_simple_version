@@ -1,3 +1,5 @@
+import { isMockApiEnabled } from "../mock/mockApi";
+
 const AUTH_STORAGE_KEY = "drums-auth-session";
 
 const readJsonOrThrow = async (response, fallbackMessage) => {
@@ -32,6 +34,11 @@ export const loadStoredSession = () => {
   try {
     const session = JSON.parse(rawValue);
     if (!session?.token || !session?.user?.username || !session?.user?.role) {
+      return null;
+    }
+
+    // A session from the real backend is not valid against the demo API.
+    if (isMockApiEnabled() !== String(session.token).startsWith("demo:")) {
       return null;
     }
 

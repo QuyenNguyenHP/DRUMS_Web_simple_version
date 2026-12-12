@@ -60,6 +60,16 @@ backend/
 reference/                 Mã giao diện tham khảo
 ```
 
+## Chế độ demo (dữ liệu ảo, không cần backend)
+
+Mặc định frontend chạy ở **chế độ demo**: mọi yêu cầu `/api/*` được trả lời ngay trong trình duyệt bằng dữ liệu giả lập, nên không cần chạy Flask hay kết nối MySQL.
+
+- Chạy: trong `frontend`, chạy `npm install` rồi `npm run dev`. Đăng nhập bằng `admin` với mật khẩu bất kỳ (tài khoản khác có quyền `user`).
+- Dữ liệu: 6 tàu, 19 động cơ. Giá trị động cơ thay đổi theo thời gian thực, biểu đồ xu hướng có dữ liệu cho mọi khoảng thời gian trong quá khứ, máy dự phòng tự khởi động/dừng theo giờ, có vài cảnh báo bật theo chu kỳ để minh họa.
+- Sửa tên tàu, động cơ, vị trí AIS, cảnh báo mẫu: [frontend/src/mock/demoData.js](frontend/src/mock/demoData.js). Cách sinh số liệu: [frontend/src/mock/mockApi.js](frontend/src/mock/mockApi.js).
+- Tài khoản tạo thêm và cấu hình lưu ở trang quản trị chỉ được lưu trong `localStorage` của trình duyệt đó.
+- Quay lại backend thật: chạy hoặc build với biến môi trường `VITE_USE_MOCK_API=false` (ví dụ tạo file `frontend/.env.local` chứa dòng `VITE_USE_MOCK_API=false`).
+
 ## Chạy trên máy local
 
 Yêu cầu Node.js **20 trở lên** theo `frontend/package.json`, npm, Python **3.10 trở lên** và quyền kết nối tới MySQL đã cấu hình. `frontend/.nvmrc` hiện chỉ định Node 20; nếu dùng nvm có thể chạy `nvm install` và `nvm use` trong thư mục `frontend`.
