@@ -23,7 +23,7 @@ const ProductShowcase = ({ user, onLogout }) => {
         <NavigationSidebar className="w-full min-w-0 lg:w-56 lg:min-w-56" user={user} />
         <section className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 p-3 lg:p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h1 className="text-xl font-semibold text-slate-100">DRUMS 3D Product Explorer</h1>
+            <h1 className="text-xl font-semibold text-slate-100">DRUMS Interactive 3D Guide</h1>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -44,7 +44,7 @@ const ProductShowcase = ({ user, onLogout }) => {
           </div>
           <iframe
             ref={frameRef}
-            title="DRUMS 3D Product Explorer"
+            title="DRUMS Interactive 3D Guide"
             src={EXPLORER_SRC}
             allow="fullscreen"
             className="min-h-[560px] w-full flex-1 rounded-lg border border-slate-700 bg-black"

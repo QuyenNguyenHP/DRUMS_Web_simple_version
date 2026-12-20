@@ -32,7 +32,7 @@ const PAGE_META = {
     description: "Discover DRUMS by Daikai: customizable data collection, storage, visualization, and monitoring, from CPU board design to complete system integration.",
   },
   "/product-3d": {
-    title: "DRUMS 3D Product Explorer | DRUMS",
+    title: "Interactive 3D Guide | DRUMS",
     description: "Interactive 3D presentation of the DRUMS system for customers.",
   },
   "/admin/config": {
