@@ -25,6 +25,27 @@ Bản đồ nền OpenStreetMap Standard cần internet. Leaflet 1.9.4 được 
 
 Kiểm thử adapter: từ `backend`, chạy `python -m unittest test_tracking_api.py`.
 
+### Trang Remote.It Devices (`/remote-it`)
+
+Xem thiết bị Remote.It online/offline, ghi lý do offline và ghi chú. Trang luôn dùng dữ liệu thật
+qua `backend/remoteit_api.py`, kể cả khi frontend ở chế độ demo. Không có ô mật khẩu riêng: đăng nhập
+trang chính bằng tài khoản thật thì trang mở luôn, còn phiên demo (mật khẩu bất kỳ) không xem được.
+Trang có biểu đồ và nút **Export PDF**; font của PDF nằm ở `frontend/public/fonts` (Noto Sans, giấy phép OFL).
+
+- Ghi chú lưu tại `backend/database/remoteit_notes.json`, trạng thái gần nhất tại
+  `backend/database/remoteit_devices.json`. Hai file này không commit; hãy sao lưu file ghi chú.
+- Để cập nhật trực tiếp, tạo `~/.remoteit/credentials` (quyền `600`) trên máy chủ, không cần khởi động lại:
+
+  ```ini
+  [default]
+  R3_ACCESS_KEY_ID=...
+  R3_SECRET_ACCESS_KEY=...
+  ```
+
+  Backend hỏi Remote.It tối đa một lần mỗi phút. Nếu chưa có khóa hoặc bị lỗi, trang hiển thị
+  trạng thái đã lưu kèm cảnh báo. Đổi tổ chức bằng biến `REMOTEIT_ACCOUNT_ID`.
+- Kiểm thử: từ `backend`, chạy `python -m unittest test_remoteit_api.py`.
+
 ### Các trang giám sát khác
 - Trang tổng quan `/`: chọn tàu, động cơ và hiển thị dữ liệu giám sát.
 - Trang biểu đồ `/graph`: xem dữ liệu xu hướng. Các đường dẫn `/pressure_trend`, `/exh_temp_trend`, `/fo-consumption` và `/alarms` hiện cùng sử dụng thành phần `Graph`.

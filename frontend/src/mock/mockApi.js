@@ -548,7 +548,9 @@ export function installMockApi() {
   window.fetch = async (input, init = {}) => {
     const request = input instanceof Request ? input : null;
     const url = new URL(request ? request.url : String(input), window.location.origin);
-    if (url.origin !== window.location.origin || !url.pathname.startsWith("/api/")) {
+    // Remote.It status is real data behind a real login, never simulated.
+    if (url.origin !== window.location.origin || !url.pathname.startsWith("/api/")
+      || url.pathname.startsWith("/api/remoteit/")) {
       return realFetch(input, init);
     }
 

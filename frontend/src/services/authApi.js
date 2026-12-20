@@ -67,7 +67,23 @@ export const loginUser = async (username, password) => {
     body: JSON.stringify({ username, password }),
   });
 
-  return readJsonOrThrow(response, `login request failed with status ${response.status}`);
+  const session = await readJsonOrThrow(response, `login request failed with status ${response.status}`);
+  if (!isMockApiEnabled()) return { ...session, remoteItToken: session.token };
+
+  // Demo mode accepts any password, so also check it with the real backend. Only
+  // a real account gets the token that opens the Remote.It page.
+  try {
+    const real = await fetch("/api/remoteit/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (real.ok) return { ...session, remoteItToken: (await real.json()).token };
+  } catch {
+    // The demo must keep working without a backend.
+  }
+  return session;
 };
 
 const authorizedFetch = async (url, token, options = {}) => {

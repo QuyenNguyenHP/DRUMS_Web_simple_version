@@ -9,5 +9,6 @@ __pycache__/
 *.pyc
 backend/.session-secret
 backend/database/*.db
+backend/database/remoteit_*.json
 backend/database/*.sqlite
 backend/database/*.sqlite3

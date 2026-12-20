@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { to: "/tracking-vessel", label: "Tracking Vessel", icon: "/vessel.svg" },
   { to: "/engine", label: "Engine", icon: "/Engine.png" },
   { to: "/graph", label: "Graph", icon: "/diagram.png" },
+  { to: "/remote-it", label: "Remote.It Devices", icon: "/diagram.png" },
   { to: "/product-3d", label: "3D System Guide", icon: "/engine.svg" },
   { to: "/about", label: "About DRUMS", icon: "/info.png" },
 ];

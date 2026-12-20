@@ -17,6 +17,8 @@
     "@emotion/styled": "^11.14.0",
     "@mui/material": "^7.0.2",
     "echarts": "^6.1.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
     "prop-types": "^15.8.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
